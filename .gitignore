@@ -1,0 +1,7 @@
+output/clips/
+output/unravel_fan_edit_60fps.mp4
+output/unravel_score.wav
+output/preview_v3.jpg
+output/qc_*.jpg
+output/spectrogram.png
+.venv/
