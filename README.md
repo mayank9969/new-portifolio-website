@@ -1,3 +1,21 @@
+# Cinematic edit projects
+
+Two blueprint-driven edit projects live in this repository.
+
+| Project | Where | Status | Deliverable |
+|---|---|---|---|
+| **BLOOD // WATER** — *Cyberpunk: Edgerunners* lyrical edit rig | [`edgerunners/`](edgerunners/README.md) | automation rig + live console | 3840×2160 @ 60 fps, 115.2 s |
+| **UNRAVEL** — "From Prodigy to Prophet" 60-second fan edit | `scripts/`, `assets/`, `audio/` | complete | 1920×816 @ 60 fps, 60.1 s |
+
+They are different kinds of artefact. UNRAVEL is a **finished original film** —
+every frame and note was synthesised here, so it ships complete. BLOOD // WATER
+is an **auto-edit rig**: it assembles *your* footage to a frame-accurate
+blueprint, because the scenes and songs it specifies are copyrighted material
+that cannot be generated, downloaded, or redistributed. See
+[`edgerunners/README.md`](edgerunners/README.md) for that project.
+
+---
+
 # UNRAVEL — "From Prodigy to Prophet" 60-second fan edit
 
 A fully original, AI-crafted cinematic edit built to the master blueprint

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLOOD // WATER — edit rig console</title>
+<link rel="preconnect" href="/">
+<style>
+@font-face{font-family:'Bebas';src:url('/fonts/BebasNeue-Regular.ttf') format('truetype')}
+@font-face{font-family:'Oswald';src:url('/fonts/Oswald.ttf') format('truetype')}
+:root{
+  --bg:#05060a; --bg2:#0a0d18; --panel:#0b0e1a; --line:#1b2340;
+  --cyan:#00e5ff; --mag:#ff2daa; --amber:#ffb300; --red:#ff2b45;
+  --txt:#dbe6ff; --dim:#7f8db5;
+  --p1:#2f6fd0; --p2:#a34bd6; --p3:#ff2b5e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:14px/1.55 'Oswald',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+.wrap{max-width:1500px;margin:0 auto;padding:26px 22px 90px}
+h1{font-family:'Bebas',sans-serif;font-size:clamp(38px,6vw,74px);line-height:.92;margin:0;
+  letter-spacing:.02em;color:#fff}
+h1 .b{color:var(--mag)} h1 .w{color:var(--cyan)}
+h2{font-family:'Bebas',sans-serif;font-size:26px;letter-spacing:.06em;margin:38px 0 12px;
+  color:#fff;display:flex;align-items:center;gap:12px}
+h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sub{color:var(--dim);max-width:900px;margin:10px 0 0}
+.badge{display:inline-block;padding:3px 9px;border:1px solid var(--line);border-radius:999px;
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);background:#0d1122}
+.badge.ok{color:#5ff2b0;border-color:#1d5c43}
+.badge.warn{color:var(--amber);border-color:#5c4a1d}
+.badge.bad{color:var(--red);border-color:#5c1d2a}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:linear-gradient(180deg,var(--panel),#080b14);border:1px solid var(--line);
+  border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 8px;font-family:'Bebas',sans-serif;font-size:19px;letter-spacing:.06em;color:#fff}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px}
+.kv b{color:var(--dim);font-weight:400;letter-spacing:.04em}
+.kv span{color:var(--txt);font-variant-numeric:tabular-nums}
+.stat{font-family:'Bebas',sans-serif;font-size:38px;line-height:1;color:#fff}
+.stat small{font-size:12px;color:var(--dim);font-family:'Oswald';letter-spacing:.08em}
+
+/* ---- timeline ---- */
+.tl{background:#070a12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+.lane{position:relative;height:34px;margin:6px 0;border-radius:5px;background:#0a0e1a;
+  min-width:1200px;overflow:hidden}
+.lane.tall{height:46px}
+.seg{position:absolute;top:2px;bottom:2px;border-radius:3px;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);transition:filter .12s,transform .12s}
+.seg:hover{filter:brightness(1.35);transform:translateY(-1px);z-index:5}
+.seg i{position:absolute;inset:0;display:flex;align-items:center;padding:0 5px;font-style:normal;
+  font-size:10.5px;letter-spacing:.04em;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap;
+  overflow:hidden}
+.p1{background:linear-gradient(180deg,#2f6fd0,#173a70)}
+.p2{background:linear-gradient(180deg,#a34bd6,#521f70)}
+.p3{background:linear-gradient(180deg,#ff2b5e,#7a0f2c)}
+.void{background:repeating-linear-gradient(45deg,#0c0f1a,#0c0f1a 5px,#141a2e 5px,#141a2e 10px)}
+.music{background:linear-gradient(180deg,#1c8f7a,#0d4a40)}
+.vo{background:linear-gradient(180deg,#c98a1e,#6b4708)}
+.sfx{background:#2a3358}
+.marker{position:absolute;top:0;bottom:0;width:2px;background:var(--amber);z-index:6}
+.marker.drop{background:var(--red);width:3px;box-shadow:0 0 12px var(--red)}
+.ruler{position:relative;height:20px;min-width:1200px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ruler span{position:absolute;top:2px;font-size:10px;color:var(--dim);transform:translateX(-50%);
+  font-variant-numeric:tabular-nums}
+.ruler span::before{content:'';position:absolute;left:50%;top:15px;width:1px;height:5px;background:var(--line)}
+.lane-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  margin:12px 0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:11.5px;color:var(--dim)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;
+  vertical-align:-1px}
+
+/* ---- tables ---- */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #131a2e;vertical-align:top}
+th{color:var(--dim);font-weight:400;letter-spacing:.09em;text-transform:uppercase;font-size:10.5px;
+  position:sticky;top:0;background:#0a0d18;z-index:2}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:hover td{background:#0d1220}
+.scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+code{background:#0e1424;border:1px solid #1a2340;border-radius:4px;padding:1px 5px;font-size:11.5px;
+  color:#9fe9ff;font-family:ui-monospace,Menlo,monospace}
+pre{background:#070a12;border:1px solid var(--line);border-radius:9px;padding:13px;overflow:auto;
+  font-size:12px;line-height:1.6;color:#b9c8ee;font-family:ui-monospace,Menlo,monospace;margin:0}
+
+/* ---- video ---- */
+video{width:100%;border-radius:9px;background:#000;border:1px solid var(--line);display:block}
+.vlist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.vmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11.5px;color:var(--dim)}
+button{background:#101a33;color:var(--txt);border:1px solid #24355f;border-radius:7px;
+  padding:8px 13px;font:inherit;font-size:12.5px;cursor:pointer;letter-spacing:.03em}
+button:hover{background:#16244a;border-color:var(--cyan);color:#fff}
+button.primary{background:linear-gradient(180deg,#1d3f7a,#122a55);border-color:#3d6fc4;color:#fff}
+button.danger{background:linear-gradient(180deg,#7a1d34,#4a1220);border-color:#c43d5f}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#log{max-height:340px;overflow:auto;font-size:11.5px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.note{background:#0c1120;border-left:3px solid var(--cyan);padding:11px 14px;border-radius:0 8px 8px 0;
+  color:#b9c8ee;font-size:13px;margin:12px 0}
+.note.warn{border-left-color:var(--amber)}
+.note.bad{border-left-color:var(--red)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.footer{margin-top:46px;color:#4d5a80;font-size:11.5px;border-top:1px solid var(--line);padding-top:16px}
+details{border:1px solid var(--line);border-radius:9px;padding:0;background:#0a0d18}
+details summary{cursor:pointer;padding:11px 14px;letter-spacing:.05em;font-size:12.5px;color:#cdd9f7}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .body{padding:13px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1><span class="b">BLOOD</span> // <span class="w">WATER</span></h1>
+  <p class="sub">Auto-edit rig for the blueprint <em>“The Anatomy of a Viral Edit”</em> — a
+  three-phase psychological lyrical edit of <em>Cyberpunk: Edgerunners</em>.
+  This console is the rig: the timeline, every resolved VFX number, the source
+  checklist, the renders, and the build button. It edits <b>your</b> footage — it
+  never invents any.</p>
+  <div class="row" style="margin-top:14px">
+    <span class="badge" id="b-res">—</span>
+    <span class="badge" id="b-dur">—</span>
+    <span class="badge" id="b-seg">—</span>
+    <span class="badge" id="b-src">—</span>
+    <span class="badge" id="b-state">idle</span>
+  </div>
+</header>
+
+<div class="note warn" id="legal" style="display:none"></div>
+
+<h2>Renders</h2>
+<div class="row" style="margin-bottom:12px">
+  <button class="primary" id="btn-test">Run smoke test (540p, test plates)</button>
+  <button id="btn-probe">Re-check sources</button>
+  <button id="btn-audio">Rebuild audio bed</button>
+  <button id="btn-stills">Grab stills</button>
+  <span class="pill" id="elapsed"></span>
+</div>
+<div class="vlist" id="videos"><div class="card">No renders yet.</div></div>
+
+<h2>Build log</h2>
+<div class="card"><pre id="log">idle</pre></div>
+
+<h2>Timeline</h2>
+<div class="tl" id="tl"></div>
+
+<h2>Scene list — 17 cues, 61 render segments</h2>
+<div class="scroll"><table id="cues">
+<thead><tr><th>#</th><th>ID</th><th>Ph</th><th>Ep</th><th>In</th><th>Dur</th><th>Frames</th>
+<th>Speed</th><th>Scene</th><th>Sync point</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Source checklist</h2>
+<div class="note">Files are resolved by <b>filename stem</b>, so <code>SCN-BW1.mp4</code>,
+<code>SCN-BW1.mov</code> and <code>SCN-BW1.mkv</code> are all accepted. Video goes in
+<code>edgerunners/source/</code>, songs in <code>edgerunners/music/</code>, the monologue in
+<code>edgerunners/audio/</code>. Nothing in those folders is committed to git.</div>
+<div class="scroll"><table id="inv">
+<thead><tr><th>ID</th><th>Ep</th><th>Expected</th><th>What to grab</th><th>Min s</th>
+<th>Found</th><th>Actual</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Resolved VFX parameters</h2>
+<p class="sub">Every bracketed placeholder in the PDF’s <em>Concise Technical Execution
+Prompt</em> — <code>[VALUE_R]</code>, <code>[PIXEL_SORT_THRESHOLD]</code>,
+<code>[FRAME_COUNT_BLACKOUT]</code> and the rest — resolved to a concrete number.</p>
+<div class="grid g3" id="profiles"></div>
+
+<h2>Audio design</h2>
+<div class="grid g2">
+  <div class="card"><h3>Tracks</h3><div class="scroll" style="max-height:330px;border:0">
+    <table id="tracks"><thead><tr><th>At</th><th>Track</th><th>Detail</th></tr></thead><tbody></tbody></table>
+  </div></div>
+  <div class="card"><h3>Sound design events</h3><div class="scroll" style="max-height:330px;border:0">
+    <table id="sfx"><thead><tr><th>At</th><th>Frame</th><th>Kind</th><th>Gain</th><th>Spec</th></tr></thead><tbody></tbody></table>
+  </div></div>
+</div>
+
+<h2>Beat maps</h2>
+<div class="scroll" style="max-height:none"><table id="beats">
+<thead><tr><th>ID</th><th>Range</th><th>BPM</th><th>Grid</th><th>Hits</th><th>Drives</th><th>Note</th></tr></thead>
+<tbody></tbody></table></div>
+
+<h2>How to use it</h2>
+<div class="grid g2">
+<div class="card"><h3>1 — drop your footage in</h3>
+<pre>edgerunners/
+  source/  SCN-DT1.mp4 … SCN-BW6.mp4      (17 clips)
+  music/   another_love.mp3               (Tom Odell)
+           blood_water.mp3                (grandson)
+  audio/   monologue_david.wav            (your VO)</pre>
+<p class="sub" style="margin-top:10px">Full scene-by-scene list with minimum lengths is in
+<code>source/CHECKLIST.md</code> (generated) and the table above. The monologue script with
+per-line timings is in <code>audio/MONOLOGUE_SCRIPT.txt</code>.</p></div>
+
+<div class="card"><h3>2 — render</h3>
+<pre># 3840x2160 @ 60 fps master (the PDF spec)
+.venv/bin/python edgerunners/build.py all
+
+# faster checks
+.venv/bin/python edgerunners/build.py all --profile 1080p
+.venv/bin/python edgerunners/build.py all --profile test
+
+# single scene, or single stage
+.venv/bin/python edgerunners/build.py seg --only SCN-BW5 --force
+.venv/bin/python edgerunners/build.py concat &amp;&amp; \
+.venv/bin/python edgerunners/build.py mux</pre>
+<p class="sub" style="margin-top:10px">Outputs land in <code>edgerunners/output/</code>:
+<code>picture_silent.mp4</code>, <code>mix.wav</code>,
+<code>blood_water_edit_2160p60.mp4</code>, <code>blood_water_edit_share.mp4</code>.</p></div>
+
+<div class="card"><h3>3 — calibrate the two songs</h3>
+<pre># where the Blood // Water bass drop sits in YOUR file
+.venv/bin/python edgerunners/build.py audio --drop 61.4
+
+# where Another Love should start from
+.venv/bin/python edgerunners/build.py audio --p1-offset 47.0
+
+# both, then re-mux
+.venv/bin/python edgerunners/build.py audio --drop 61.4 --p1-offset 47.0
+.venv/bin/python edgerunners/build.py mux</pre>
+<p class="sub" style="margin-top:10px">The drop must land on edit time <b>0:55.783</b>
+(frame 3347) — the instant the word “sorry.” ends. The rig recomputes the song
+offset for you; <code>--drop</code> takes the time <em>inside your file</em>.</p></div>
+
+<div class="card"><h3>4 — hand-edit it instead</h3>
+<p class="sub" style="margin-top:0">Everything the rig does is described numerically in
+<code>edgerunners/timeline.json</code> — cue in-points, durations, frame counts,
+speeds, and every FX value. Import that into Premiere / Resolve / CapCut, or read
+the per-phase parameter cards below and set them by hand. The rig is the
+reference implementation, not a walled garden.</p>
+<pre>.venv/bin/python edgerunners/build.py probe   # full spec dump</pre></div>
+</div>
+
+<div class="footer">
+  No copyrighted audio or video is stored in, generated by, or distributed with this
+  repository. The two commercial tracks and the <em>Edgerunners</em> clips are supplied by
+  you, locally, for your own edit. The synthetic test plates produced by
+  <code>tools/make_test_footage.py</code> are abstract colour/motion patterns for pipeline
+  validation only — they are not anime and not the deliverable.
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const D=115.2, FPS=60;
+const pc=t=>`${Math.floor(t/60)}:${(t%60).toFixed(3).padStart(6,'0')}`;
+const f=t=>Math.round(t*FPS);
+let TL=null, POLL=null;
+
+async function j(u,opt){const r=await fetch(u,opt);if(!r.ok)throw new Error(u+' '+r.status);return r.json();}
+
+function lane(label,cls,tall){
+  return `<div class="lane-label">${label}</div><div class="lane ${tall?'tall':''}" ${cls}></div>`;
+}
+function segEl(t,dur,cls,text,title){
+  const l=(t/D*100).toFixed(4), w=(dur/D*100).toFixed(4);
+  return `<div class="seg ${cls}" style="left:${l}%;width:${w}%" title="${title||''}"><i>${text||''}</i></div>`;
+}
+
+function drawTimeline(d){
+  const el=$('#tl');
+  let h=`<div class="ruler">`;
+  for(let t=0;t<=D;t+=5) h+=`<span style="left:${(t/D*100).toFixed(3)}%">${pc(t)}</span>`;
+  h+=`</div>`;
+
+  // phases
+  h+=`<div class="lane-label">Phase</div><div class="lane">`;
+  d.phases.forEach(p=>{h+=segEl(p.start,p.end-p.start,'p'+p.id,'Phase '+p.id+' — '+p.name,p.name+`  ${pc(p.start)} → ${pc(p.end)}  frames ${p.frames[0]}-${p.frames[1]}`)});
+  h+=`</div>`;
+
+  // picture cues
+  h+=`<div class="lane-label">Picture — 17 cues / ${d.segments.length} render segments</div><div class="lane tall">`;
+  d.cues.forEach(c=>{
+    const title=`${c.id} (Ep ${c.ep}) — ${c.desc}\n${pc(c.t)} → ${pc(c.end)}  ${c.dur.toFixed(3)}s = ${c.frames} frames\nspeed ${c.speed}x   profile ${c.profile}\nSYNC: ${c.sync}\n${c.note?'NOTE: '+c.note:''}`;
+    h+=segEl(c.t,c.dur,'p'+c.phase,c.id,title);
+  });
+  // audio void hatch over the picture lane
+  const voidTr=d.audio_tracks.find(t=>t.kind==='silence');
+  if(voidTr) h+=segEl(voidTr.timeline_start,voidTr.duration,'void','',`AUDIO VOID — ${voidTr.frames_of_silence} frames of total silence`);
+  h+=`</div>`;
+
+  // sub-clip montage cuts
+  const subs=d.segments.filter(s=>s.parts>1);
+  if(subs.length){
+    h+=`<div class="lane-label">Rapid-fire montage cuts (${subs.length} hard cuts)</div><div class="lane">`;
+    subs.forEach(s=>{h+=segEl(s.t,s.dur,'p'+s.cue_id.includes('BW4')?3:3,'',`${s.cue_id} part ${s.part}/${s.parts}  src_in ${s.src_in}s  ${s.dur.toFixed(3)}s = ${s.frames}f`)});
+    h+=`</div>`;
+  }
+
+  // music
+  h+=`<div class="lane-label">Music</div><div class="lane">`;
+  d.audio_tracks.filter(t=>t.kind!=='silence'&&t.id.startsWith('music')).forEach(t=>{
+    const end=t.hard_cut_at||(t.fade_out_start?t.fade_out_start+t.fade_out:D);
+    h+=segEl(t.timeline_start,end-t.timeline_start,'music',`${t.artist} — ${t.title}`,
+      `${t.artist} — ${t.title}\nedit ${pc(t.timeline_start)} → ${pc(end)}\nsong offset ${t.song_offset}s${t.hard_cut_at?'\nHARD CUT, no fade':''}${t.fade_out?`\nfade out ${t.fade_out}s`:''}`);
+  });
+  h+=`</div>`;
+
+  // monologue
+  h+=`<div class="lane-label">Monologue (7 lines)</div><div class="lane">`;
+  const mono=d.audio_tracks.find(t=>t.id==='monologue');
+  if(mono){
+    mono.lines.forEach((L,i)=>{
+      const nxt=mono.lines[i+1]?mono.lines[i+1].t:D;
+      h+=segEl(L.t,Math.min(nxt-L.t,4.2),'vo',(i+1)+'',`line ${i+1} @ ${pc(L.t)} — over ${L.scene}\n“${L.text}”\n${L.note}`);
+    });
+  }
+  h+=`</div>`;
+
+  // sfx + markers
+  h+=`<div class="lane-label">Sound design</div><div class="lane">`;
+  d.sfx_events.forEach(e=>{h+=segEl(e.at,0.35,'sfx','',`${e.id} (${e.kind}) @ ${pc(e.at)}  ${e.gain_db} dB\n${e.spec}`)});
+  h+=`</div>`;
+
+  // beat maps
+  h+=`<div class="lane-label">Beat-synced FX drives</div><div class="lane">`;
+  d.beat_maps.forEach((b,i)=>{
+    h+=segEl(b.from,b.to-b.from,'p3',`${b.id} ${b.bpm}`,`${b.id}: ${b.bpm} BPM ${b.grid}, ${b.from}-${b.to}s\ndrives ${b.drives.join(', ')}\n${b.note}`);
+    const per=60/b.bpm; let n=0;
+    for(let t=b.from;t<=b.to+1e-9;t+=per){
+      h+=`<div class="marker" style="left:${(t/D*100).toFixed(4)}%;opacity:.5"></div>`; n++;
+    }
+  });
+  h+=`</div>`;
+
+  // global markers: void cut + drop
+  if(voidTr) h+=`<div class="marker" style="left:${(voidTr.timeline_start/D*100).toFixed(4)}%"></div>`;
+  const p3=d.audio_tracks.find(t=>t.id==='music_p3');
+  if(p3) h+=`<div class="marker drop" style="left:${(p3.timeline_start/D*100).toFixed(4)}%"></div>`;
+
+  h+=`<div class="legend">
+    <span><i style="background:#2f6fd0"></i>Phase 1 — Exhaustion of Humanity</span>
+    <span><i style="background:#a34bd6"></i>Phase 2 — Fracture Point</span>
+    <span><i style="background:#ff2b5e"></i>Phase 3 — Reign of the Monster</span>
+    <span><i style="background:#1c8f7a"></i>Music</span>
+    <span><i style="background:#c98a1e"></i>Monologue</span>
+    <span><i style="background:#2a3358"></i>SFX</span>
+    <span><i style="background:repeating-linear-gradient(45deg,#0c0f1a,#0c0f1a 3px,#141a2e 3px,#141a2e 6px)"></i>Audio void</span>
+    <span><i style="background:var(--red)"></i>the drop (frame 3347)</span>
+  </div>`;
+  el.innerHTML=h;
+  // markers must overlay the whole block
+  el.style.position='relative';
+}
+
+function drawCues(d){
+  const tb=$('#cues tbody');
+  tb.innerHTML=d.cues.map(c=>`<tr>
+    <td class="num">${c.idx}</td>
+    <td><code>${c.id}</code></td>
+    <td class="num" style="color:var(--p${c.phase})">${c.phase}</td>
+    <td class="num">${c.ep}</td>
+    <td class="num">${pc(c.t)}<br><span style="color:var(--dim)">f${f(c.t)}</span></td>
+    <td class="num">${c.dur.toFixed(3)}s<br><span style="color:var(--dim)">${c.frames} fr</span></td>
+    <td class="num">${c.frames}</td>
+    <td class="num">${c.speed}x${c.speed<1?' <span class="badge warn">slow-mo</span>':''}</td>
+    <td>${c.desc}${c.sub_clips?`<br><span class="pill">${c.sub_clips.length} hard cuts</span>`:''}${c.note?`<br><span style="color:var(--dim);font-size:11.5px">${c.note}</span>`:''}</td>
+    <td style="color:#b9c8ee;font-size:12px">${c.sync}</td></tr>`).join('');
+}
+
+function drawInv(d){
+  const tb=$('#inv tbody');
+  tb.innerHTML=d.inventory.map(r=>{
+    const short=r.found?r.basename:'—';
+    let st='<span class="badge bad">missing</span>';
+    if(r.found&&r.duration!=null&&r.min_seconds&&r.duration<r.min_seconds)
+      st=`<span class="badge warn">short</span>`;
+    else if(r.found) st='<span class="badge ok">ready</span>';
+    return `<tr><td><code>${r.id}</code></td><td class="num">${r.ep||'—'}</td>
+      <td class="mono" style="color:var(--dim)">${r.expected}</td><td>${r.what}</td>
+      <td class="num">${r.min_seconds||'—'}</td><td class="mono">${short}</td>
+      <td class="num">${r.duration!=null?r.duration.toFixed(2)+'s '+(r.width||'')+'x'+(r.height||'')+' '+(r.fps||'')+'fps':'—'}</td>
+      <td>${st}</td></tr>`;
+  }).join('');
+  const ok=d.inventory.filter(r=>r.found).length;
+  const bad=$('#b-src');
+  bad.textContent=`sources ${ok}/${d.inventory.length}`;
+  bad.className='badge '+(ok===d.inventory.length?'ok':(ok?'warn':'bad'));
+  const missing=d.inventory.filter(r=>!r.found&&r.kind==='audio').map(r=>r.id);
+  const lg=$('#legal');
+  if(missing.length){
+    lg.style.display='block';
+    lg.innerHTML=`<b>Audio not loaded yet:</b> ${missing.map(m=>'<code>'+m+'</code>').join(', ')}. '
+      +'The rig will still build the picture and lay in all synthesised sound design; '
+      +'the commercial tracks stay silent until you drop your own files into '
+      +'<code>edgerunners/music/</code>. No copyrighted audio is bundled here.';
+  } else lg.style.display='none';
+}
+
+function drawProfiles(d){
+  const rows=(o,pre='')=>Object.entries(o).map(([k,v])=>{
+    if(v&&typeof v==='object'&&!Array.isArray(v)) return rows(v,pre+k+'.');
+    return `<b>${pre}${k}</b><span>${Array.isArray(v)?v.join(', '):v}</span>`;
+  }).join('');
+  $('#profiles').innerHTML=Object.entries(d.vfx_profiles).map(([k,p])=>`
+    <div class="card"><h3>${p.label||k}</h3>
+    <div style="font-size:11px;color:var(--dim);margin-bottom:9px">${p.spec_ref||''}</div>
+    <div class="kv">${rows({grade:p.grade,glow:p.glow,chroma:p.chroma,rgb_split:p.rgb_split,
+      pixel_sort:p.pixel_sort,vignette:p.vignette,grain:p.grain})}</div></div>`).join('');
+}
+
+function drawAudio(d){
+  $('#tracks tbody').innerHTML=d.audio_tracks.map(t=>{
+    const kind=t.kind==='silence'?'<span class="badge">SILENCE</span>':(t.id==='monologue'?'<span class="badge warn">VO</span>':'<span class="badge ok">MUSIC</span>');
+    let det='';
+    if(t.kind==='silence') det=`${t.frames_of_silence} frames of total silence (${t.duration.toFixed(4)}s)`;
+    else if(t.lines) det=t.lines.map((L,i)=>`${i+1}. ${pc(L.t)} <span style="color:var(--dim)">[${L.scene}]</span> “${L.text}”`).join('<br>');
+    else det=`offset ${t.song_offset}s into the master${t.hard_cut_at?` · <b style="color:var(--red)">hard cut at ${pc(t.hard_cut_at)}</b>`:''}${t.fade_out?` · ${t.fade_out}s fade from ${pc(t.fade_out_start)}`:''}`;
+    return `<tr><td class="num">${pc(t.timeline_start)}</td><td>${kind} ${t.artist?`<b>${t.artist}</b> — ${t.title}`:(t.role||t.id)}</td><td style="font-size:12px;color:#b9c8ee">${det}</td></tr>`;
+  }).join('');
+  $('#sfx tbody').innerHTML=d.sfx_events.map(e=>`<tr>
+    <td class="num">${pc(e.at)}</td><td class="num">f${f(e.at)}</td>
+    <td><code>${e.kind}</code></td><td class="num">${e.gain_db} dB</td>
+    <td style="font-size:12px;color:#b9c8ee">${e.spec}</td></tr>`).join('');
+  $('#beats tbody').innerHTML=d.beat_maps.map(b=>{
+    const per=60/b.bpm; let n=0; for(let t=b.from;t<=b.to+1e-9;t+=per)n++;
+    return `<tr><td><code>${b.id}</code></td><td class="num">${b.from.toFixed(3)}–${b.to.toFixed(3)}s</td>
+      <td class="num">${b.bpm}</td><td>${b.grid}</td><td class="num">${n}</td>
+      <td>${b.drives.map(x=>'<code>'+x+'</code>').join(' ')}</td>
+      <td style="font-size:12px;color:#b9c8ee">${b.note}</td></tr>`;
+  }).join('');
+}
+
+function drawVideos(d){
+  const el=$('#videos');
+  if(!d.renders.length){el.innerHTML='<div class="card">No renders yet — hit <b>Run smoke test</b> to validate the pipeline on the synthetic plates.</div>';return;}
+  el.innerHTML=d.renders.map(r=>{
+    if(r.audio_only) return `<div class="card"><h3>${r.name}</h3>
+      <audio controls src="${r.path}" style="width:100%"></audio>
+      <div class="vmeta"><span>${r.size}</span><span>${r.duration?r.duration.toFixed(2)+'s':''}</span><span>48 kHz stereo WAV — the full audio bed</span></div></div>`;
+    return `<div class="card"><h3>${r.name}</h3>
+      <video controls preload="metadata" src="${r.path}"></video>
+      <div class="vmeta">
+        <span class="badge ${r.width>=3840?'ok':''}">${r.width}×${r.height}</span>
+        <span class="badge">${r.fps} fps</span>
+        <span class="badge">${r.duration?r.duration.toFixed(2)+'s':'—'}</span>
+        <span class="badge">${r.size}</span>
+        <span class="badge ${r.has_audio?'ok':'bad'}">${r.has_audio?'audio muxed':'silent picture'}</span>
+      </div></div>`;
+  }).join('') + (d.stills.length?`<div class="card" style="grid-column:1/-1"><h3>QC stills</h3>
+    <div class="row">${d.stills.map(s=>`<img src="${s.path}" style="width:190px;border-radius:6px;border:1px solid var(--line)">`).join('')}</div></div>`:'');
+}
+
+async function load(){
+  TL=await j('/api/timeline');
+  $('#b-res').textContent=`${TL.project.width}×${TL.project.height} @ ${TL.project.fps} fps`;
+  $('#b-dur').textContent=`${TL.project.duration.toFixed(2)}s · ${TL.project.total_frames} frames`;
+  $('#b-seg').textContent=`${TL.cues.length} cues · ${TL.segments.length} segments`;
+  $('#b-seg').className='badge '+(TL.segments_summary.rendered===TL.segments_summary.total?'ok':'warn');
+  drawTimeline(TL); drawCues(TL); drawInv(TL); drawProfiles(TL); drawAudio(TL);
+  if(TL.problems&&TL.problems.length){
+    $('#legal').style.display='block'; $('#legal').className='note bad';
+    $('#legal').innerHTML='<b>Timeline problems:</b><br>'+TL.problems.map(p=>'· '+p).join('<br>');
+  }
+  const r=await j('/api/renders'); drawVideos(r);
+}
+
+async function poll(){
+  const s=await j('/api/status');
+  $('#log').textContent=s.log||'idle';
+  $('#log').scrollTop=$('#log').scrollHeight;
+  const b=$('#b-state');
+  if(s.running){b.textContent='building: '+(s.stage?s.stage.stage:'…');b.className='badge warn';}
+  else if(s.code===0){b.textContent='last build ok';b.className='badge ok';}
+  else if(s.code!=null){b.textContent='last build exit '+s.code;b.className='badge bad';}
+  else {b.textContent='idle';b.className='badge';}
+  $('#elapsed').textContent=s.elapsed?`session ${s.elapsed}s`:'';
+  return s;
+}
+
+async function build(argv,btn){
+  btn.disabled=true;
+  const r=await j('/api/build',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({argv})});
+  $('#log').textContent='$ build.py '+argv.join(' ')+'\n'+(r.ok?'started…':('refused: '+r.error));
+  clearInterval(POLL);
+  POLL=setInterval(async()=>{const s=await poll();
+    if(!s.running){clearInterval(POLL);btn.disabled=false;await load();}},1200);
+}
+
+$('#btn-test').onclick=e=>build(['all','--profile','test','--force','--status','--progress','60'],e.target);
+$('#btn-probe').onclick=async()=>{await load();$('#log').textContent='sources re-checked';};
+$('#btn-audio').onclick=e=>build(['audio','--force-sfx'],e.target);
+$('#btn-stills').onclick=e=>build(['poster'],e.target);
+
+load().then(poll).catch(err=>{$('#log').textContent='load failed: '+err;});
+setInterval(()=>{if(!BUILD_STATE_BUSY())poll();},4000);
+function BUILD_STATE_BUSY(){return $('#b-state').textContent.startsWith('building');}
+</script>
+</body>
+</html>

@@ -1,0 +1,1660 @@
+{
+  "meta": {
+    "title": "BLOOD // WATER — 'The Curse of Choice'",
+    "subtitle": "Cyberpunk: Edgerunners lyrical edit",
+    "version": "1.0.0",
+    "source_document": "_Water'.pdf — 'The Anatomy of a Viral Edit: A Technical Blueprint for a Cyberpunk: Edgerunners Lyrical Edit Using Tom Odell's Another Love, a Custom Monologue, and grandson's Blood // Water'",
+    "note": "Every bracketed placeholder in the PDF's 'Concise Technical Execution Prompt' is resolved to a concrete number in this file. Total runtime 1:55.20 (6912 frames @ 60 fps).",
+    "legality": "No copyrighted audio or video ships with this repository. You supply the two songs and the 17 anime clips in edgerunners/source/."
+  },
+  "project": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 60,
+    "duration": 115.2,
+    "total_frames": 6912,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "sample_rate": 48000,
+    "master_crf": 16,
+    "master_preset": "slow",
+    "share_crf": 23,
+    "share_preset": "veryfast",
+    "export_note": "PDF spec: MP4 (H.264), 2160p, 60 fps. --profile 1080p / vertical are also wired."
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "The Exhaustion of Humanity",
+      "start": 0.0,
+      "end": 28.4,
+      "frames": [
+        0,
+        1704
+      ],
+      "audio": "Tom Odell — Another Love",
+      "grade_summary": "Desaturated cool blues/purples. Lift → cyan-blue #0A1F3D, Gain → magenta-pink #FF3FA4, skin tones pulled 55% back to neutral.",
+      "vfx_summary": "Minimal, naturalistic cuts. 1.5 px chromatic aberration on neon, soft glow, light grain."
+    },
+    {
+      "id": 2,
+      "name": "The Fracture Point",
+      "start": 28.4,
+      "end": 55.78333333333333,
+      "frames": [
+        1704,
+        3347
+      ],
+      "audio": "AUDIO VOID (1 s silence) → metallic CLUNK + mechanical hum → custom monologue",
+      "grade_summary": "Same split-tone, contrast sharply increased, neon saturation +25%, blacks crushed but not pure.",
+      "vfx_summary": "RGB channel splitting (mental fragmentation), rapid chaotic flashes, hard glitch pulses synced to monologue words."
+    },
+    {
+      "id": 3,
+      "name": "The Reign of the Monster",
+      "start": 55.78333333333333,
+      "end": 115.2,
+      "frames": [
+        3347,
+        6912
+      ],
+      "audio": "grandson — Blood // Water (bass drop lands exactly on the word 'sorry.')",
+      "grade_summary": "Blacks crushed to pure #000000, highlights driven to magenta #FF00FF and cyan #00FFFF, midtone saturation −55%.",
+      "vfx_summary": "Pixel sorting on bass hits, heavy chromatic aberration on all action, camera shake on hi-hats, grain up."
+    }
+  ],
+  "audio_tracks": [
+    {
+      "id": "music_p1",
+      "phase": 1,
+      "role": "Phase 1 song",
+      "artist": "Tom Odell",
+      "title": "Another Love",
+      "file": "music/another_love.mp3",
+      "accepts": [
+        "music/another_love.mp3",
+        "music/another_love.m4a",
+        "music/another_love.wav",
+        "music/another_love.flac"
+      ],
+      "timeline_start": 0.0,
+      "song_offset": 47.0,
+      "song_offset_rationale": "Starts ~47 s into the master so the pre-chorus build ('I wanna cry and I wanna love...') lands under SCN-DT2/DT3 and the chorus peak sits right at the AUDIO VOID cut.",
+      "hard_cut_at": 28.4,
+      "fade_out": 0.0,
+      "gain_db": 0.0,
+      "calibration": "Move song_offset so the loudest vocal phrase ends on 28.4 s. build.py audio --p1-offset <sec> overrides without editing this file."
+    },
+    {
+      "id": "void",
+      "phase": 2,
+      "role": "AUDIO VOID — abrupt cut to total silence",
+      "kind": "silence",
+      "timeline_start": 28.4,
+      "duration": 0.9667,
+      "frames_of_silence": 58,
+      "note": "PDF: 'the silence should last for approximately 1 second'. 58 frames @ 60 fps = 0.9667 s. Music dies on frame 1704 with no fade."
+    },
+    {
+      "id": "monologue",
+      "phase": 2,
+      "role": "Custom spoken-word monologue (psychological climax)",
+      "file": "audio/monologue_david.wav",
+      "accepts": [
+        "audio/monologue_david.wav",
+        "audio/monologue_david.mp3",
+        "audio/MONOLOGUE_GENERATED_VOICE.wav"
+      ],
+      "timeline_start": 29.5,
+      "placement": "TRANSITION_TIME + 1 frame after the CLUNK (PDF Phase 2, item 2)",
+      "delivery": "Intimate, quiet, muffled/echoing as if inside David's own head. Subtle digital glitch.",
+      "voice_fx": {
+        "highpass_hz": 170,
+        "lowpass_hz": 3400,
+        "echo": {
+          "delay_ms": 95,
+          "decay": 0.34,
+          "taps": 4
+        },
+        "gain_db": 1.5
+      },
+      "glitch_words": [
+        {
+          "at": 36.6,
+          "slice_ms": 45,
+          "repeats": 3
+        },
+        {
+          "at": 50.3,
+          "slice_ms": 45,
+          "repeats": 3
+        },
+        {
+          "at": 53.6,
+          "slice_ms": 45,
+          "repeats": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "They told me the chrome eats your memories.",
+          "t": 29.5,
+          "scene": "SCN-AV1",
+          "note": "Extreme close-up of David's eye widening as Doc begins the Sandevistan surgery."
+        },
+        {
+          "text": "But it doesn't eat them... it burns them for fuel.",
+          "t": 33.7,
+          "scene": "SCN-AV2",
+          "note": "Memory flashes burning in digital static — glitch pulses land on 'burns' and 'fuel'."
+        },
+        {
+          "text": "I traded my pulse so you could breathe.",
+          "t": 38.3,
+          "scene": "SCN-AV3",
+          "note": "Forced smile, blood from the nose."
+        },
+        {
+          "text": "I traded my mind so we could fly.",
+          "t": 42.6,
+          "scene": "SCN-AV4",
+          "note": "Jarring hard cut into the Arasaka cyberskeleton (Ep 9)."
+        },
+        {
+          "text": "You ask what's left inside me now?",
+          "t": 46.5,
+          "scene": "SCN-AV5",
+          "note": "Looking down at the blood-stained cyber-hands. Grim acceptance, not triumph."
+        },
+        {
+          "text": "...Just the recoil.",
+          "t": 50.3,
+          "scene": "SCN-AV6",
+          "note": "Emotionless face, mechanical hum at peak."
+        },
+        {
+          "text": "And weapons don't feel sorry.",
+          "t": 52.5,
+          "scene": "SCN-AV6",
+          "note": "Blackout on 'sorry.' — the drop lands on this word."
+        }
+      ],
+      "missing_file_behaviour": "build.py audio synthesises a timing placeholder (soft voiced pulses on each line) so the picture cut still previews correctly. Drop the real recording in and re-run."
+    },
+    {
+      "id": "music_p3",
+      "phase": 3,
+      "role": "Phase 3 song",
+      "artist": "grandson",
+      "title": "Blood // Water",
+      "file": "music/blood_water.mp3",
+      "accepts": [
+        "music/blood_water.mp3",
+        "music/blood_water.m4a",
+        "music/blood_water.wav",
+        "music/blood_water.flac"
+      ],
+      "timeline_start": 55.78333333333333,
+      "song_offset": 58.0,
+      "song_offset_rationale": "Placeholder. CALIBRATE: find the first heavy distorted bassline hit in your master, then run build.py audio --drop <that time in seconds> — it recomputes song_offset so the drop lands on frame 3347 (55.783 s), exactly on the word 'sorry.'",
+      "fade_out": 6.0,
+      "fade_out_start": 109.2,
+      "gain_db": 0.0,
+      "calibration": "build.py audio --drop <sec> (or edit song_offset). PDF: 'The bass drop should align perfectly with this cut.'"
+    }
+  ],
+  "sfx_events": [
+    {
+      "id": "clunk",
+      "kind": "metallic_clunk",
+      "at": 28.4,
+      "gain_db": 0.0,
+      "spec": "SOUND_METALLIC_CLUNK.wav — synced to the very first frame of the silence cut.",
+      "params": {
+        "partials": [
+          72,
+          118,
+          191,
+          263,
+          411,
+          634
+        ],
+        "decay": 1.35,
+        "noise_ms": 14,
+        "sub_hz": 46
+      }
+    },
+    {
+      "id": "hum",
+      "kind": "mechanical_hum",
+      "at": 28.4,
+      "gain_db": -4.0,
+      "spec": "SOUND_MECHANICAL_HUM.wav — starts with the clunk, sustains under the whole monologue.",
+      "params": {
+        "duration": 25.6,
+        "base_hz": 47,
+        "harmonics": [
+          1,
+          2.02,
+          3.01,
+          4.7,
+          6.13
+        ],
+        "lfo_hz": 0.27,
+        "lfo_depth": 0.35,
+        "swell_from": 0.45,
+        "swell_to": 1.0,
+        "air_noise_db": -34
+      }
+    },
+    {
+      "id": "heartbeat",
+      "kind": "heartbeat",
+      "at": 38.3,
+      "gain_db": -9.0,
+      "spec": "Lub-dub bed under 'I traded my pulse so you could breathe.'",
+      "params": {
+        "bpm": 62,
+        "duration": 8.4,
+        "hz": 54
+      }
+    },
+    {
+      "id": "glitch_audio",
+      "kind": "stutter",
+      "at": 36.6,
+      "gain_db": -12.0,
+      "spec": "Digital glitch on 'burns them for fuel'.",
+      "params": {
+        "slice_ms": 45,
+        "repeats": 3
+      }
+    },
+    {
+      "id": "riser",
+      "kind": "riser",
+      "at": 51.8,
+      "gain_db": -6.0,
+      "spec": "4 s pitch/noise riser into the drop.",
+      "params": {
+        "duration": 3.98,
+        "f0": 38,
+        "f1": 132
+      }
+    },
+    {
+      "id": "hum_peak",
+      "kind": "hum_swell",
+      "at": 52.5,
+      "gain_db": -2.0,
+      "spec": "Mechanical hum reaches peak just before the drop.",
+      "params": {
+        "duration": 3.2,
+        "base_hz": 47
+      }
+    },
+    {
+      "id": "drop",
+      "kind": "sub_drop",
+      "at": 55.78333333333333,
+      "gain_db": 0.0,
+      "spec": "Impact exactly on the word 'sorry.' — frame 3347.",
+      "params": {
+        "boom_hz": 38,
+        "boom_decay": 1.6,
+        "click_ms": 6
+      }
+    },
+    {
+      "id": "whoosh_1",
+      "kind": "whoosh",
+      "at": 28.28,
+      "gain_db": -14.0,
+      "spec": "Short downward whoosh into the void.",
+      "params": {
+        "duration": 0.5,
+        "f_hi": 9000,
+        "f_lo": 400
+      }
+    },
+    {
+      "id": "whoosh_2",
+      "kind": "whoosh",
+      "at": 42.5,
+      "gain_db": -11.0,
+      "spec": "Transition stab into the cyberskeleton (SCN-AV4).",
+      "params": {
+        "duration": 0.7,
+        "f_hi": 12000,
+        "f_lo": 220
+      }
+    },
+    {
+      "id": "final_beat",
+      "kind": "sub_drop",
+      "at": 109.2,
+      "gain_db": -8.0,
+      "spec": "Last low beat as the music starts to fade.",
+      "params": {
+        "boom_hz": 34,
+        "boom_decay": 2.4,
+        "click_ms": 4
+      }
+    }
+  ],
+  "beat_maps": [
+    {
+      "id": "p3_kicks",
+      "phase": 3,
+      "from": 58.5,
+      "to": 69.2,
+      "bpm": 225,
+      "grid": "beat",
+      "drives": [
+        "flash",
+        "chroma",
+        "pixel_sort"
+      ],
+      "strength": 1.0,
+      "note": "Rapid-fire Sandevistan afterimage montage — every cut lands on a kick/bass hit."
+    },
+    {
+      "id": "p3_hats",
+      "phase": 3,
+      "from": 69.2,
+      "to": 80.0,
+      "bpm": 450,
+      "grid": "beat",
+      "drives": [
+        "shake"
+      ],
+      "strength": 0.55,
+      "note": "Arasaka corridor sprint — shaky-cam + quick cuts on the hi-hat pattern."
+    },
+    {
+      "id": "p3_heavy",
+      "phase": 3,
+      "from": 80.0,
+      "to": 101.0,
+      "bpm": 112.5,
+      "grid": "beat",
+      "drives": [
+        "pixel_sort",
+        "chroma"
+      ],
+      "strength": 1.35,
+      "note": "Adam Smasher beatdown in slow motion — worst blows on the heaviest bass drops."
+    }
+  ],
+  "vfx_profiles": {
+    "p1_dream": {
+      "label": "Phase 1 — Cool, desaturated dream state",
+      "grade": {
+        "lift_hex": "#0A1F3D",
+        "lift_strength": 0.62,
+        "gain_hex": "#FF3FA4",
+        "gain_strength": 0.48,
+        "gamma": 1.04,
+        "contrast": 1.06,
+        "saturation": 0.72,
+        "black_point": 0.015,
+        "white_point": 0.965,
+        "skin_protect": 0.55,
+        "skin_hue_deg": 28,
+        "skin_tol_deg": 34
+      },
+      "glow": {
+        "threshold": 0.72,
+        "radius": 26,
+        "intensity": 0.38
+      },
+      "chroma": {
+        "r_dx": 1.5,
+        "b_dx": -1.5,
+        "dy": 0.0
+      },
+      "vignette": 0.3,
+      "grain": 0.02,
+      "spec_ref": "PDF p.11-12 'Phase 1: Cool, Desaturated Dream State' + p.6 'Color Grade / VFX'"
+    },
+    "p2_fracture": {
+      "label": "Phase 2 — Chaotic fracture",
+      "grade": {
+        "lift_hex": "#0A1F3D",
+        "lift_strength": 0.74,
+        "gain_hex": "#FF3FA4",
+        "gain_strength": 0.62,
+        "gamma": 0.94,
+        "contrast": 1.42,
+        "saturation": 0.9,
+        "black_point": 0.035,
+        "white_point": 1.02,
+        "skin_protect": 0.45,
+        "skin_hue_deg": 28,
+        "skin_tol_deg": 34
+      },
+      "glow": {
+        "threshold": 0.6,
+        "radius": 34,
+        "intensity": 0.55
+      },
+      "chroma": {
+        "r_dx": 4.0,
+        "b_dx": -4.0,
+        "dy": 1.0
+      },
+      "rgb_split": {
+        "drift_px": 14,
+        "drift_py": 3,
+        "chaos": 0.6
+      },
+      "vignette": 0.42,
+      "grain": 0.03,
+      "spec_ref": "PDF p.12 'Phase 2: Chaotic Fracture' + p.13 'RGB Channel Splitting' (severe band 10-20 px)"
+    },
+    "p3_nightmare": {
+      "label": "Phase 3 — Brutal, hyper-saturated nightmare",
+      "grade": {
+        "lift_hex": "#000000",
+        "lift_strength": 0.9,
+        "gain_hex": "#FF00FF",
+        "gain_strength": 0.55,
+        "gain2_hex": "#00FFFF",
+        "gain2_strength": 0.55,
+        "gamma": 0.82,
+        "contrast": 1.68,
+        "saturation": 0.85,
+        "midtone_desat": 0.55,
+        "black_point": 0.075,
+        "white_point": 1.06,
+        "skin_protect": 0.0
+      },
+      "glow": {
+        "threshold": 0.52,
+        "radius": 42,
+        "intensity": 0.8
+      },
+      "chroma": {
+        "r_dx": 7.0,
+        "b_dx": -7.0,
+        "dy": 2.0
+      },
+      "pixel_sort": {
+        "threshold": 0.5,
+        "angle": "vertical",
+        "key": "brightness",
+        "direction": "desc",
+        "min_run": 3,
+        "scale": 0.5,
+        "base_amount": 0.1
+      },
+      "vignette": 0.5,
+      "grain": 0.038,
+      "spec_ref": "PDF p.12-13 'Phase 3: Brutal, Hyper-Saturated Nightmare' + p.14 'Pixel Sorting' (threshold 0.5, vertical, sort by brightness)"
+    }
+  },
+  "cues": [
+    {
+      "idx": 1,
+      "id": "SCN-DT1",
+      "phase": 1,
+      "profile": "p1_dream",
+      "t": 0.0,
+      "dur": 6.6,
+      "frames": 396,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 1,
+      "desc": "Wide shot — David and Lucy on the NCART train, bathed in neon, looking out at the city and the moon.",
+      "sync": "Place at the very beginning of the track (0:00). Soft melancholic mood underscores the fragility of their bond.",
+      "motion": {
+        "z0": 1.06,
+        "z1": 1.15,
+        "c0": [
+          0.46,
+          0.48
+        ],
+        "c1": [
+          0.55,
+          0.46
+        ]
+      },
+      "entry": {
+        "fade_from_black": 18
+      },
+      "fx": {
+        "chroma": {
+          "r_dx": 1.5,
+          "b_dx": -1.5
+        }
+      }
+    },
+    {
+      "idx": 2,
+      "id": "SCN-DT2",
+      "phase": 1,
+      "profile": "p1_dream",
+      "t": 6.6,
+      "dur": 4.6,
+      "frames": 276,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 1,
+      "desc": "David struggling to pay rent — the harsh economic reality of Night City.",
+      "sync": "Sync to the pre-chorus build-up ('I wanna cry and I wanna love...').",
+      "motion": {
+        "z0": 1.14,
+        "z1": 1.04,
+        "c0": [
+          0.52,
+          0.5
+        ],
+        "c1": [
+          0.48,
+          0.52
+        ]
+      }
+    },
+    {
+      "idx": 3,
+      "id": "SCN-DT3",
+      "phase": 1,
+      "profile": "p1_dream",
+      "t": 11.2,
+      "dur": 5.4,
+      "frames": 324,
+      "src_in": 0.0,
+      "speed": 0.85,
+      "ep": 1,
+      "desc": "Close-up — David staring at the Sandevistan neuralware implant, weighing its cost and risk.",
+      "sync": "Sync to the lyric 'And if somebody hurts you, I wanna fight / But my hand's been broken one too many times.'",
+      "motion": {
+        "z0": 1.02,
+        "z1": 1.26,
+        "c0": [
+          0.5,
+          0.47
+        ],
+        "c1": [
+          0.5,
+          0.5
+        ]
+      },
+      "note": "speed 0.85 = gentle 17% slowdown; minterpolate is auto-enabled for speed < 1.0"
+    },
+    {
+      "idx": 4,
+      "id": "SCN-DT4",
+      "phase": 1,
+      "profile": "p1_dream",
+      "t": 16.6,
+      "dur": 2.6,
+      "frames": 156,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 1,
+      "desc": "Flashback-style clip of David's mother, Gloria — his motivation.",
+      "sync": "Sync to the lyric 'But I sang 'em all to another heart.'",
+      "motion": {
+        "z0": 1.2,
+        "z1": 1.08,
+        "c0": [
+          0.5,
+          0.5
+        ],
+        "c1": [
+          0.5,
+          0.48
+        ]
+      },
+      "fx": {
+        "grade": {
+          "saturation": 0.45
+        },
+        "vignette": 0.55,
+        "flash": {
+          "pattern": [
+            {
+              "at": 0.0,
+              "dur": 0.1,
+              "peak": 0.55,
+              "color": "white"
+            },
+            {
+              "at": 2.5,
+              "dur": 0.1,
+              "peak": 0.45,
+              "color": "white"
+            }
+          ]
+        }
+      },
+      "note": "PDF p.8: 'overlay with a subtle vignette and desaturate to distinguish it from the main footage' — handled by the white memory flashes + extra vignette + 45% saturation."
+    },
+    {
+      "idx": 5,
+      "id": "SCN-DT5",
+      "phase": 1,
+      "profile": "p1_dream",
+      "t": 19.2,
+      "dur": 9.2,
+      "frames": 552,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 1,
+      "desc": "David and Lucy sharing a moment of quiet understanding amid the chaos of the city streets.",
+      "sync": "Sync to the chorus: 'On another love, another love / All my tears have been used up.' Ends on the vocal peak → hard cut to the AUDIO VOID.",
+      "motion": {
+        "z0": 1.04,
+        "z1": 1.2,
+        "c0": [
+          0.44,
+          0.5
+        ],
+        "c1": [
+          0.56,
+          0.48
+        ]
+      },
+      "exit": {
+        "hold_last_frame": 0,
+        "note": "Must end on a hard cut — no fade. Frame 1704 is the first frame of silence."
+      }
+    },
+    {
+      "idx": 6,
+      "id": "SCN-AV1",
+      "phase": 2,
+      "profile": "p2_fracture",
+      "t": 28.4,
+      "dur": 4.2,
+      "frames": 252,
+      "src_in": 0.0,
+      "speed": 0.7,
+      "ep": 1,
+      "desc": "Extreme close-up — David's human eye widening in terror as Doc begins the Sandevistan surgery.",
+      "sync": "Monologue line 1: 'They told me the chrome eats your memories...' The cut to silence coincides with the peak of his fear.",
+      "motion": {
+        "z0": 1.1,
+        "z1": 1.42,
+        "c0": [
+          0.5,
+          0.46
+        ],
+        "c1": [
+          0.5,
+          0.5
+        ]
+      },
+      "fx": {
+        "rgb_split": {
+          "amount": 0.35,
+          "drift_px": 10
+        }
+      },
+      "note": "0.70 = the PDF's slow, dread-filled hold. rgb_split ramps in behind the eye."
+    },
+    {
+      "idx": 7,
+      "id": "SCN-AV2",
+      "phase": 2,
+      "profile": "p2_fracture",
+      "t": 32.6,
+      "dur": 5.7,
+      "frames": 342,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 1,
+      "desc": "Quick flashing cuts of memories burning away in digital static: Lucy crying, Maine's jacket, David's mother's face.",
+      "sync": "Monologue line 2: 'But it doesn't eat them... it burns them for fuel...' Visual glitches sync with the words.",
+      "motion": {
+        "z0": 1.18,
+        "z1": 1.18,
+        "c0": [
+          0.5,
+          0.5
+        ],
+        "c1": [
+          0.5,
+          0.5
+        ]
+      },
+      "fx": {
+        "rgb_split": {
+          "amount": 1.0,
+          "drift_px": 16,
+          "drift_py": 4,
+          "chaos": 0.9
+        },
+        "shake": {
+          "amp_px": 5,
+          "rot_deg": 0.35,
+          "freq": 9.0
+        },
+        "flash": {
+          "pattern": [
+            {
+              "at": 0.0,
+              "dur": 0.07,
+              "peak": 0.85,
+              "color": "white"
+            },
+            {
+              "at": 0.62,
+              "dur": 0.05,
+              "peak": 0.55,
+              "color": "cyan"
+            },
+            {
+              "at": 1.1,
+              "dur": 0.07,
+              "peak": 0.9,
+              "color": "white"
+            },
+            {
+              "at": 1.85,
+              "dur": 0.05,
+              "peak": 0.6,
+              "color": "magenta"
+            },
+            {
+              "at": 2.4,
+              "dur": 0.07,
+              "peak": 0.8,
+              "color": "white"
+            },
+            {
+              "at": 3.05,
+              "dur": 0.05,
+              "peak": 0.55,
+              "color": "cyan"
+            },
+            {
+              "at": 3.7,
+              "dur": 0.07,
+              "peak": 0.88,
+              "color": "white"
+            },
+            {
+              "at": 4.4,
+              "dur": 0.05,
+              "peak": 0.6,
+              "color": "magenta"
+            },
+            {
+              "at": 5.1,
+              "dur": 0.07,
+              "peak": 0.8,
+              "color": "white"
+            }
+          ]
+        }
+      },
+      "note": "PDF Phase 2 item 7 — RGB channel split: red drift +16 px, blue drift −16 px, vertical ±4 px, chaos 0.9. Flash pattern lands on 'burns' (1.10) and 'fuel' (3.70)."
+    },
+    {
+      "idx": 8,
+      "id": "SCN-AV3",
+      "phase": 2,
+      "profile": "p2_fracture",
+      "t": 38.3,
+      "dur": 4.3,
+      "frames": 258,
+      "src_in": 0.0,
+      "speed": 0.85,
+      "ep": 1,
+      "desc": "David forcing a smile while blood drips from his nose — physical and emotional strain.",
+      "sync": "Monologue line 3: 'I traded my pulse so you could breathe...'",
+      "motion": {
+        "z0": 1.06,
+        "z1": 1.24,
+        "c0": [
+          0.5,
+          0.48
+        ],
+        "c1": [
+          0.5,
+          0.5
+        ]
+      },
+      "fx": {
+        "rgb_split": {
+          "amount": 0.45,
+          "drift_px": 8
+        }
+      }
+    },
+    {
+      "idx": 9,
+      "id": "SCN-AV4",
+      "phase": 2,
+      "profile": "p2_fracture",
+      "t": 42.6,
+      "dur": 4.2,
+      "frames": 252,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 9,
+      "desc": "David stepping into the massive, terrifying Arasaka cyberskeleton, dwarfed by military-grade machinery.",
+      "sync": "Monologue line 4: 'I traded my mind so we could fly...' The shift to the cybersuit must be jarring.",
+      "motion": {
+        "z0": 1.4,
+        "z1": 1.06,
+        "c0": [
+          0.5,
+          0.62
+        ],
+        "c1": [
+          0.5,
+          0.44
+        ]
+      },
+      "entry": {
+        "flash": {
+          "at": 0.0,
+          "dur": 0.09,
+          "peak": 1.0,
+          "color": "white"
+        }
+      },
+      "fx": {
+        "shake": {
+          "amp_px": 12,
+          "rot_deg": 0.8,
+          "freq": 6.0,
+          "decay": 1.6
+        },
+        "rgb_split": {
+          "amount": 0.85,
+          "drift_px": 20,
+          "drift_py": 5,
+          "chaos": 0.8
+        },
+        "chroma": {
+          "r_dx": 8,
+          "b_dx": -8
+        }
+      },
+      "note": "Snap-zoom out from the machinery + 12 px decaying shake + white entry flash = the jarring scale change the PDF asks for."
+    },
+    {
+      "idx": 10,
+      "id": "SCN-AV5",
+      "phase": 2,
+      "profile": "p2_fracture",
+      "t": 46.8,
+      "dur": 3.5,
+      "frames": 210,
+      "src_in": 0.0,
+      "speed": 0.8,
+      "ep": 9,
+      "desc": "David looking down at his massive, metallic, blood-stained cyber-hands for the first time.",
+      "sync": "Monologue line 5: 'You ask what's left inside me now?' Grim acceptance, not triumph.",
+      "motion": {
+        "z0": 1.04,
+        "z1": 1.22,
+        "c0": [
+          0.5,
+          0.42
+        ],
+        "c1": [
+          0.5,
+          0.58
+        ]
+      },
+      "fx": {
+        "rgb_split": {
+          "amount": 0.4,
+          "drift_px": 7
+        }
+      }
+    },
+    {
+      "idx": 11,
+      "id": "SCN-AV6",
+      "phase": 2,
+      "profile": "p2_fracture",
+      "t": 50.3,
+      "dur": 5.483333333333333,
+      "frames": 329,
+      "src_in": 0.0,
+      "speed": 0.9,
+      "ep": 9,
+      "desc": "Final shot — David's emotionless face as the mechanical hum peaks, just before the drop.",
+      "sync": "Monologue lines 6-7: '...Just the recoil. And weapons don't feel sorry.' Screen glitches to black on the word 'sorry.'",
+      "motion": {
+        "z0": 1.12,
+        "z1": 1.3,
+        "c0": [
+          0.5,
+          0.5
+        ],
+        "c1": [
+          0.5,
+          0.48
+        ]
+      },
+      "fx": {
+        "rgb_split": {
+          "amount": 0.55,
+          "drift_px": 12,
+          "chaos": 0.7
+        },
+        "flash": {
+          "pattern": [
+            {
+              "at": 3.6,
+              "dur": 0.06,
+              "peak": 0.7,
+              "color": "white"
+            }
+          ]
+        },
+        "blackout": {
+          "at": 3.65,
+          "frames": 4
+        }
+      },
+      "note": "PDF Phase 2 item 11 — FRAME_COUNT_BLACKOUT = 4 frames (66 ms) starting on the word 'sorry.' (t = 53.95 s). Frame 3347 after the blackout is the drop."
+    },
+    {
+      "idx": 12,
+      "id": "SCN-BW1",
+      "phase": 3,
+      "profile": "p3_nightmare",
+      "t": 55.78333333333333,
+      "dur": 2.716666666666667,
+      "frames": 163,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 10,
+      "desc": "Iconic shot — David walking away from a large explosion, face completely blank, optics glowing red.",
+      "sync": "Sync perfectly to the bass drop of Blood // Water. First major action beat.",
+      "motion": {
+        "z0": 1.3,
+        "z1": 1.06,
+        "c0": [
+          0.5,
+          0.52
+        ],
+        "c1": [
+          0.5,
+          0.48
+        ]
+      },
+      "entry": {
+        "flash": {
+          "at": 0.0,
+          "dur": 0.11,
+          "peak": 1.0,
+          "color": "white"
+        }
+      },
+      "fx": {
+        "shake": {
+          "amp_px": 16,
+          "rot_deg": 1.1,
+          "freq": 7.5,
+          "decay": 1.2
+        },
+        "chroma": {
+          "r_dx": 14,
+          "b_dx": -14,
+          "dy": 3
+        },
+        "glow": {
+          "threshold": 0.45,
+          "radius": 52,
+          "intensity": 1.0
+        }
+      }
+    },
+    {
+      "idx": 13,
+      "id": "SCN-BW2",
+      "phase": 3,
+      "profile": "p3_nightmare",
+      "t": 58.5,
+      "dur": 10.7,
+      "frames": 642,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 10,
+      "desc": "Montage — David activating the Sandevistan, multiple afterimages brutally defeating groups of enemies.",
+      "sync": "Cut rapidly between afterimage shots, each one on a kick drum or bass hit (beat map p3_kicks, 225 BPM = a cut every 0.267 s).",
+      "motion": {
+        "z0": 1.1,
+        "z1": 1.1,
+        "c0": [
+          0.5,
+          0.5
+        ],
+        "c1": [
+          0.5,
+          0.5
+        ]
+      },
+      "sub_clips": [
+        {
+          "src_in": 0.0,
+          "dur": 0.5333333333333333,
+          "frames": 32
+        },
+        {
+          "src_in": 2.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 5.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 7.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 10.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 12.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 15.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 17.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 20.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 22.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 25.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 27.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 30.0,
+          "dur": 0.5333333333333333,
+          "frames": 32
+        },
+        {
+          "src_in": 32.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 35.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 37.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 40.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 42.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 45.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 47.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 50.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 52.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 55.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 57.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 60.0,
+          "dur": 0.5333333333333333,
+          "frames": 32
+        },
+        {
+          "src_in": 62.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 65.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 67.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 70.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 72.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 75.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 77.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 80.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 82.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 85.0,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 87.5,
+          "dur": 0.26666666666666666,
+          "frames": 16
+        },
+        {
+          "src_in": 90.0,
+          "dur": 0.3,
+          "frames": 18
+        }
+      ],
+      "sub_clip_note": "Rapid-fire montage: 37 hard cuts on the 225 BPM kick grid. At 60 fps one grid unit is EXACTLY 16 frames, so cuts are 16 frames (0.266667 s) with three 32-frame accents (cuts 1, 13, 25) and an 18-frame final cut — 642 frames = 10.700 s exactly, no rounding drift. src_in values are placeholders spaced 2.5 s apart; retarget them at the afterimage moments in your Ep 10 pool clip (needs ~91 s of usable action).",
+      "fx": {
+        "pixel_sort": {
+          "base_amount": 0.15,
+          "beat": "p3_kicks",
+          "beat_amount": 0.85,
+          "threshold": 0.5
+        },
+        "chroma": {
+          "r_dx": 9,
+          "b_dx": -9,
+          "beat": "p3_kicks",
+          "beat_gain": 1.8
+        },
+        "shake": {
+          "amp_px": 6,
+          "rot_deg": 0.4,
+          "freq": 11.0
+        },
+        "flash": {
+          "beat": "p3_kicks",
+          "peak": 0.3,
+          "dur": 0.05,
+          "color": "white"
+        }
+      }
+    },
+    {
+      "idx": 14,
+      "id": "SCN-BW3",
+      "phase": 3,
+      "profile": "p3_nightmare",
+      "t": 69.2,
+      "dur": 3.2,
+      "frames": 192,
+      "src_in": 0.0,
+      "speed": 0.75,
+      "ep": 10,
+      "desc": "David standing over a defeated enemy, deadpan expression, crimson blood visible on his chrome.",
+      "sync": "Sync to the lyric 'Is it the blood or the water...'",
+      "motion": {
+        "z0": 1.06,
+        "z1": 1.26,
+        "c0": [
+          0.48,
+          0.46
+        ],
+        "c1": [
+          0.52,
+          0.52
+        ]
+      },
+      "fx": {
+        "chroma": {
+          "r_dx": 11,
+          "b_dx": -11,
+          "dy": 2
+        },
+        "grade": {
+          "gain_hex": "#FF0033",
+          "gain_strength": 0.3
+        },
+        "glow": {
+          "threshold": 0.4,
+          "radius": 46,
+          "intensity": 0.9
+        }
+      },
+      "note": "Crimson bias layered over the magenta/cyan nightmare grade for the 'blood' lyric."
+    },
+    {
+      "idx": 15,
+      "id": "SCN-BW4",
+      "phase": 3,
+      "profile": "p3_nightmare",
+      "t": 72.4,
+      "dur": 7.6,
+      "frames": 456,
+      "src_in": 0.0,
+      "speed": 1.0,
+      "ep": 10,
+      "desc": "David sprinting through the Arasaka Tower corridors — a blur of motion against dark neon.",
+      "sync": "Shaky-cam and quick cuts for desperate urgency. Movements sync to the hi-hats (beat map p3_hats, 450 BPM).",
+      "motion": {
+        "z0": 1.14,
+        "z1": 1.14,
+        "c0": [
+          0.42,
+          0.5
+        ],
+        "c1": [
+          0.58,
+          0.5
+        ]
+      },
+      "sub_clips": [
+        {
+          "src_in": 0.0,
+          "dur": 1.0666666666666667,
+          "frames": 64
+        },
+        {
+          "src_in": 3.0,
+          "dur": 0.5333333333333333,
+          "frames": 32
+        },
+        {
+          "src_in": 6.0,
+          "dur": 1.0666666666666667,
+          "frames": 64
+        },
+        {
+          "src_in": 9.0,
+          "dur": 0.5333333333333333,
+          "frames": 32
+        },
+        {
+          "src_in": 12.0,
+          "dur": 1.0666666666666667,
+          "frames": 64
+        },
+        {
+          "src_in": 15.0,
+          "dur": 0.5333333333333333,
+          "frames": 32
+        },
+        {
+          "src_in": 18.0,
+          "dur": 1.0666666666666667,
+          "frames": 64
+        },
+        {
+          "src_in": 21.0,
+          "dur": 0.8,
+          "frames": 48
+        },
+        {
+          "src_in": 24.0,
+          "dur": 0.9333333333333333,
+          "frames": 56
+        }
+      ],
+      "fx": {
+        "shake": {
+          "amp_px": 14,
+          "rot_deg": 1.0,
+          "freq": 13.0,
+          "beat": "p3_hats",
+          "beat_gain": 1.6
+        },
+        "chroma": {
+          "r_dx": 10,
+          "b_dx": -10,
+          "dy": 2
+        },
+        "radial_blur": {
+          "amount": 0.22,
+          "beat": "p3_hats",
+          "beat_amount": 0.35
+        },
+        "pixel_sort": {
+          "base_amount": 0.06,
+          "beat": "p3_hats",
+          "beat_amount": 0.25,
+          "angle": "horizontal"
+        }
+      },
+      "note": "Horizontal pixel sort here (speed streaks) instead of vertical — reads as motion blur corruption while the sprint is on screen.",
+      "sub_clip_note": "Corridor sprint: 9 hard cuts on the 450 BPM hi-hat grid. At 60 fps one grid unit is EXACTLY 8 frames; units [8,4,8,4,8,4,8,6,7] = 57 units = 456 frames = 7.600 s exactly. Retarget src_in at the sprint moments in your Ep 10 pool clip (needs ~25 s usable)."
+    },
+    {
+      "idx": 16,
+      "id": "SCN-BW5",
+      "phase": 3,
+      "profile": "p3_nightmare",
+      "t": 80.0,
+      "dur": 21.0,
+      "frames": 1260,
+      "src_in": 0.0,
+      "speed": 0.45,
+      "ep": 10,
+      "desc": "Final confrontation with Adam Smasher — David savagely beaten, falling to his knees as his suppressants run out.",
+      "sync": "Slowed down against the earlier montage. Focus on brutality and pain. Worst blows land on the heaviest bass drops (beat map p3_heavy, 112.5 BPM).",
+      "motion": {
+        "z0": 1.08,
+        "z1": 1.34,
+        "c0": [
+          0.5,
+          0.44
+        ],
+        "c1": [
+          0.5,
+          0.54
+        ]
+      },
+      "interpolate": "minterpolate",
+      "fx": {
+        "pixel_sort": {
+          "base_amount": 0.2,
+          "beat": "p3_heavy",
+          "beat_amount": 1.0,
+          "threshold": 0.45,
+          "min_run": 2
+        },
+        "chroma": {
+          "r_dx": 12,
+          "b_dx": -12,
+          "dy": 3,
+          "beat": "p3_heavy",
+          "beat_gain": 1.5
+        },
+        "shake": {
+          "amp_px": 9,
+          "rot_deg": 0.7,
+          "freq": 5.0,
+          "beat": "p3_heavy",
+          "beat_gain": 3.0
+        },
+        "flash": {
+          "beat": "p3_heavy",
+          "peak": 0.22,
+          "dur": 0.07,
+          "color": "magenta"
+        },
+        "grain": 0.05
+      },
+      "note": "0.45 speed on 24 fps source = 53 effective fps, so minterpolate is forced on (see --no-minterpolate to disable). Pixel-sort intensity is modulated by the bass as the PDF requires."
+    },
+    {
+      "idx": 17,
+      "id": "SCN-BW6",
+      "phase": 3,
+      "profile": "p3_nightmare",
+      "t": 101.0,
+      "dur": 14.2,
+      "frames": 852,
+      "src_in": 0.0,
+      "speed": 0.85,
+      "ep": 10,
+      "desc": "Final shot — David lying on the ground at the bottom of Arasaka Tower.",
+      "sync": "Hold on this shot as the music fades out. The tragic conclusion.",
+      "motion": {
+        "z0": 1.14,
+        "z1": 1.02,
+        "c0": [
+          0.5,
+          0.5
+        ],
+        "c1": [
+          0.5,
+          0.5
+        ]
+      },
+      "fx": {
+        "pixel_sort": {
+          "base_amount": 0.0
+        },
+        "chroma": {
+          "r_dx": 4,
+          "b_dx": -4,
+          "ramp_to": 0.0
+        },
+        "shake": {
+          "amp_px": 3,
+          "rot_deg": 0.2,
+          "freq": 3.0
+        },
+        "grade": {
+          "saturation": 0.55,
+          "sat_ramp_to": 0.18,
+          "contrast": 1.35
+        },
+        "vignette": 0.62,
+        "grain": 0.045
+      },
+      "exit": {
+        "fade_to_black": 90,
+        "note": "6 s fade to black from t=109.2 s, matching the music fade-out. PDF: 'hold for several seconds after the music has faded to silence.'"
+      }
+    }
+  ],
+  "sources_required": {
+    "video": [
+      {
+        "id": "SCN-DT1",
+        "ep": 1,
+        "file": "source/SCN-DT1.mp4",
+        "min_seconds": 7,
+        "what": "David + Lucy on the NCART train, neon + moon"
+      },
+      {
+        "id": "SCN-DT2",
+        "ep": 1,
+        "file": "source/SCN-DT2.mp4",
+        "min_seconds": 5,
+        "what": "David struggling to pay rent"
+      },
+      {
+        "id": "SCN-DT3",
+        "ep": 1,
+        "file": "source/SCN-DT3.mp4",
+        "min_seconds": 6,
+        "what": "Close-up on the Sandevistan implant"
+      },
+      {
+        "id": "SCN-DT4",
+        "ep": 1,
+        "file": "source/SCN-DT4.mp4",
+        "min_seconds": 3,
+        "what": "Gloria (mother) flashback / still"
+      },
+      {
+        "id": "SCN-DT5",
+        "ep": 1,
+        "file": "source/SCN-DT5.mp4",
+        "min_seconds": 10,
+        "what": "David + Lucy, quiet moment in the streets"
+      },
+      {
+        "id": "SCN-AV1",
+        "ep": 1,
+        "file": "source/SCN-AV1.mp4",
+        "min_seconds": 8,
+        "what": "ECU David's eye widening during the surgery"
+      },
+      {
+        "id": "SCN-AV2",
+        "ep": 1,
+        "file": "source/SCN-AV2.mp4",
+        "min_seconds": 6,
+        "what": "Memory flashes: Lucy crying / Maine's jacket / mother"
+      },
+      {
+        "id": "SCN-AV3",
+        "ep": 1,
+        "file": "source/SCN-AV3.mp4",
+        "min_seconds": 6,
+        "what": "Forced smile, blood from the nose"
+      },
+      {
+        "id": "SCN-AV4",
+        "ep": 9,
+        "file": "source/SCN-AV4.mp4",
+        "min_seconds": 5,
+        "what": "Stepping into the Arasaka cyberskeleton"
+      },
+      {
+        "id": "SCN-AV5",
+        "ep": 9,
+        "file": "source/SCN-AV5.mp4",
+        "min_seconds": 6,
+        "what": "Looking down at the blood-stained cyber-hands"
+      },
+      {
+        "id": "SCN-AV6",
+        "ep": 9,
+        "file": "source/SCN-AV6.mp4",
+        "min_seconds": 8,
+        "what": "Emotionless face as the hum peaks"
+      },
+      {
+        "id": "SCN-BW1",
+        "ep": 10,
+        "file": "source/SCN-BW1.mp4",
+        "min_seconds": 3,
+        "what": "Walking away from the explosion, red optics"
+      },
+      {
+        "id": "SCN-BW2",
+        "ep": 10,
+        "file": "source/SCN-BW2.mp4",
+        "min_seconds": 80,
+        "what": "Sandevistan afterimage kills (long pool for the rapid montage)"
+      },
+      {
+        "id": "SCN-BW3",
+        "ep": 10,
+        "file": "source/SCN-BW3.mp4",
+        "min_seconds": 5,
+        "what": "Standing over a defeated enemy, blood on chrome"
+      },
+      {
+        "id": "SCN-BW4",
+        "ep": 10,
+        "file": "source/SCN-BW4.mp4",
+        "min_seconds": 28,
+        "what": "Sprinting the Arasaka corridors"
+      },
+      {
+        "id": "SCN-BW5",
+        "ep": 10,
+        "file": "source/SCN-BW5.mp4",
+        "min_seconds": 12,
+        "what": "Adam Smasher beatdown (0.45 speed → needs ~9.5 s usable)"
+      },
+      {
+        "id": "SCN-BW6",
+        "ep": 10,
+        "file": "source/SCN-BW6.mp4",
+        "min_seconds": 14,
+        "what": "David lying at the bottom of the tower"
+      }
+    ],
+    "audio": [
+      {
+        "id": "music_p1",
+        "file": "music/another_love.mp3",
+        "what": "Tom Odell — Another Love (full master, ~3:55)"
+      },
+      {
+        "id": "music_p3",
+        "file": "music/blood_water.mp3",
+        "what": "grandson — Blood // Water (full master)"
+      },
+      {
+        "id": "monologue",
+        "file": "audio/monologue_david.wav",
+        "what": "Custom monologue VO, closet-recorded or AI, ~24 s"
+      }
+    ],
+    "accepted_extensions": [
+      ".mp4",
+      ".mov",
+      ".mkv",
+      ".webm",
+      ".m4v",
+      ".avi",
+      ".mp3",
+      ".m4a",
+      ".wav",
+      ".flac",
+      ".ogg",
+      ".opus"
+    ],
+    "note": "Any of these extensions works — build.py resolves by stem, so SCN-DT1.mov and SCN-DT1.mkv are both fine."
+  }
+}

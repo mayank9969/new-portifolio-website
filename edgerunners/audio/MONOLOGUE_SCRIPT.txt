@@ -1,0 +1,41 @@
+BLOOD // WATER — custom monologue recording script
+===================================================
+
+Role: David Martinez. Interior voice — inside his own head, not spoken aloud.
+Delivery: intimate, quiet, flat. No acting-up. The closer to a whisper without
+being breathy, the better. Slight muffle, small-room echo, subtle digital
+glitch are added by the rig (see voice_fx in timeline.json).
+
+Length target: ~24 s. Leave ~0.4 s of air between lines. Record 3 takes.
+Sample rate: 48 kHz, mono or stereo, WAV. Save as:
+    edgerunners/audio/monologue_david.wav
+
+--------------------------------------------------------------------
+LINE 1  (edit time 0:29.500 — over SCN-AV1, the eye widening in surgery)
+        "They told me the chrome eats your memories."
+
+LINE 2  (edit time 0:33.700 — over SCN-AV2, memories burning in static)
+        "But it doesn't eat them... it burns them for fuel."
+        -> beat on "burns" and on "fuel"; those are the glitch flashes.
+
+LINE 3  (edit time 0:38.300 — over SCN-AV3, the forced smile, nosebleed)
+        "I traded my pulse so you could breathe."
+
+LINE 4  (edit time 0:42.600 — over SCN-AV4, stepping into the cyberskeleton)
+        "I traded my mind so we could fly."
+
+LINE 5  (edit time 0:46.500 — over SCN-AV5, looking at the cyber-hands)
+        "You ask what's left inside me now?"
+
+LINE 6  (edit time 0:50.300 — over SCN-AV6, the emotionless face)
+        "...Just the recoil."
+        -> the pause before "Just" is the edit. Don't rush it.
+
+LINE 7  (edit time 0:52.500 — over SCN-AV6, blackout on the last word)
+        "And weapons don't feel sorry."
+        -> "sorry." lands on frame 3347-4 blackout. The Blood // Water bass
+           drop hits the instant the word ends, at 0:55.783.
+--------------------------------------------------------------------
+
+If you record it as one continuous take instead of 7 separate lines, the rig
+places the whole file at 0:29.500 — just keep the pacing above and it lines up.

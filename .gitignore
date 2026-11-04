@@ -5,3 +5,19 @@ output/preview_v3.jpg
 output/qc_*.jpg
 output/spectrogram.png
 .venv/
+
+# ---- BLOOD // WATER edit rig (edgerunners/) -------------------------------
+# User-supplied copyrighted material: never committed.
+edgerunners/source/*
+edgerunners/music/*
+edgerunners/audio/*
+!edgerunners/source/CHECKLIST.md
+!edgerunners/audio/MONOLOGUE_SCRIPT.txt
+!edgerunners/music/README.txt
+
+# Generated media + intermediates. The share cut is deliberately kept out of
+# git too (it is ~60 MB of H.264); build it locally with:
+#   .venv/bin/python edgerunners/build.py share
+edgerunners/output/
+__pycache__/
+*.pyc
