@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Cécile — Atelier de direction artistique</title>
+<meta name="description" content="Maison Cécile, atelier de direction artistique et d'identité visuelle. Identités, édition, packaging et scénographie. Lyon & Arles, depuis 2016.">
+<meta name="theme-color" content="#EFE4CF">
+<meta property="og:title" content="Maison Cécile — Atelier de direction artistique">
+<meta property="og:description" content="Identités, édition, packaging et scénographie. Lyon & Arles, depuis 2016.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EFE4CF'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%233A2A1E'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bodoni-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pinyon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/courier-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ═══════════════ ORNAMENT SPRITE ═══════════════ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="o-flower" viewBox="0 0 32 32">
+      <g fill="currentColor">
+        <ellipse cx="16" cy="7.4" rx="3.1" ry="5"/>
+        <ellipse cx="16" cy="7.4" rx="3.1" ry="5" transform="rotate(72 16 16)"/>
+        <ellipse cx="16" cy="7.4" rx="3.1" ry="5" transform="rotate(144 16 16)"/>
+        <ellipse cx="16" cy="7.4" rx="3.1" ry="5" transform="rotate(216 16 16)"/>
+        <ellipse cx="16" cy="7.4" rx="3.1" ry="5" transform="rotate(288 16 16)"/>
+        <circle cx="16" cy="16" r="3.3" opacity=".38"/>
+      </g>
+    </symbol>
+    <symbol id="o-star" viewBox="0 0 32 32">
+      <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M16 3.5v25M3.5 16h25M7 7l18 18M25 7L7 25"/>
+      </g>
+    </symbol>
+    <symbol id="o-sprig" viewBox="0 0 64 32">
+      <path d="M2 27C13 27 19 12 32 12s18 11 30 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <ellipse cx="13" cy="22" rx="4.6" ry="2.3" transform="rotate(-26 13 22)"/>
+        <ellipse cx="23" cy="15" rx="4.4" ry="2.2" transform="rotate(-42 23 15)"/>
+        <ellipse cx="41" cy="13" rx="4.4" ry="2.2" transform="rotate(30 41 13)"/>
+        <ellipse cx="52" cy="16" rx="4.1" ry="2.1" transform="rotate(16 52 16)"/>
+      </g>
+      <circle cx="32" cy="12" r="2.5" fill="currentColor" opacity=".45"/>
+    </symbol>
+    <symbol id="o-arrow" viewBox="0 0 60 44">
+      <path d="M3 6c13 1.5 21 8 28 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M22.5 30.5 32 26.5l2.4 5.6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="o-rule" viewBox="0 0 240 24">
+      <path d="M0 12h88M152 12h88" stroke="currentColor" stroke-width="1" fill="none"/>
+      <use href="#o-flower" x="106" y="2" width="20" height="20"/>
+    </symbol>
+    <symbol id="o-seal" viewBox="0 0 100 100">
+      <path d="M96.6 50Q96.6 50 94.4 52.6Q92.3 55.1 93.8 58.1Q95.3 61.2 92.5 63.1Q89.8 65.1 90.5 68.4Q91.3 71.7 88.2 72.9Q85.1 74.1 86.1 77.5Q87.1 80.9 83.8 82.1Q80.5 83.3 81.7 86.7Q82.9 90.1 79.4 91Q75.9 91.9 77.1 95.3Q78.3 98.7 74.6 98.8Q70.9 98.9 71.3 102.2Q71.7 105.5 68.1 104.9Q64.5 104.3 64.3 107.6Q64.1 110.9 60.6 109.5Q57.1 108.1 56.3 111.3Q55.5 114.5 52.1 112.6Q48.7 110.7 47.2 113.7Q45.7 116.7 42.6 114.2Q39.5 111.7 37.5 114.4Q35.5 117.1 32.9 113.9Q30.3 110.7 28.4 113.5Q26.5 116.3 23.9 113.4Q21.3 110.5 19.4 113.3Q17.5 116.1 14.8 113.2Q12.1 110.3 10.2 113.1Q8.3 115.9 5.7 112.9Q3.1 109.9 2.3 113.1Q1.5 116.3 0 112.6Q-1.5 108.9-1.6 112.3Q-1.7 115.7-5.4 114.3Q-9.1 112.9-9.8 116.2Q-10.5 119.5-13.2 116.7Q-15.9 113.9-18.1 117Q-20.3 120.1-22 116.2Q-23.7 112.3-26.7 114.5Q-29.7 116.7-31.3 112.3Q-32.9 107.9-36.4 109.4Q-39.9 110.9-41.3 107.1Q-42.7 103.3-46.2 103.9Q-49.7 104.5-50.8 100.4Q-51.9 96.3-55.4 96.1Q-58.9 95.9-59.4 91.7Q-59.9 87.5-63.3 86.7Q-66.7 85.9-66.5 82Q-66.3 78.1-69.6 76.4Q-72.9 74.7-72 70.9Q-71.1 67.1-74.1 64.9Q-77.1 62.7-75.3 59.4Q-73.5 56.1-75.8 53.2Q-78.1 50.3-75.1 47.9Q-72.1 45.5-73.9 42.5Q-75.7 39.5-72.1 37.7Q-68.5 35.9-68.8 32Q-69.1 28.1-72.4 26.8Q-75.7 25.5-74.3 21.9Q-72.9 18.3-69.4 18.6Q-65.9 18.9-64.8 15.2Q-63.7 11.5-67.1 10.3Q-70.5 9.1-69.1 5.6Q-67.7 2.1-64.1 3.3Q-60.5 4.5-59.1 1Q-57.7-2.5-54.3-1Q-50.9 0.5-51 3.8Q-51.1 7.1-54.5 8.5Q-57.9 9.9-56.5 13.2Q-55.1 16.5-58.6 17.3Q-62.1 18.1-60.5 21.3Q-58.9 24.5-62.4 25Q-65.9 25.5-64 28.4Q-62.1 31.3-65.7 31.4Q-69.3 31.5-67.1 34.6Q-64.9 37.7-68.4 38.4Q-71.9 39.1-69.6 42Q-67.3 44.9-70.7 45.7Q-74.1 46.5-71.6 49.3Q-69.1 52.1-72.4 53.4Q-75.7 54.7-72.9 57.4Q-70.1 60.1-73.4 61.5Q-76.7 62.9-73.6 65.4Q-70.5 67.9-73.6 69.5Q-76.7 71.1-73.3 73.4Q-69.9 75.7-72.7 77.7Q-75.5 79.7-72 81.5Q-68.5 83.3-70.9 85.7Q-73.3 88.1-69.6 89.6Q-65.9 91.1-68 94Q-70.1 96.9-66.2 98.3Q-62.3 99.7-63.8 102.5Q-65.3 105.3-61.3 106Q-57.3 106.7-58.1 110Q-58.9 113.3-54.8 113Q-50.7 112.7-50.9 116Q-51.1 119.3-47 118.1Q-42.9 116.9-43.2 120.1Q-43.5 123.3-39.5 121.4Q-35.5 119.5-35.1 122.7Q-34.7 125.9-30.9 123.6Q-27.1 121.3-26.3 124.5Q-25.5 127.7-22 125Q-18.5 122.3-17 125.4Q-15.5 128.5-12.3 125.5Q-9.1 122.5-7.3 125.4Q-5.5 128.3-2.9 125Q-0.3 121.7 1.7 124.4Q3.7 127.1 6.4 123.6Q9.1 120.1 10.8 123Q12.5 125.9 15.3 122.2Q18.1 118.5 19.5 121.4Q20.9 124.3 23.9 120.5Q26.9 116.7 28.2 119.7Q29.5 122.7 32.4 119Q35.3 115.3 36.6 118.3Q37.9 121.3 40.6 117.4Q43.3 113.5 44.9 116.4Q46.5 119.3 49.3 115.3Q52.1 111.3 53.4 114.3Q54.7 117.3 57.4 113.2Q60.1 109.1 61.6 112.1Q63.1 115.1 65.6 110.9Q68.1 106.7 69.4 109.7Q70.7 112.7 73.2 108.5Q75.7 104.3 77.1 107.2Q78.5 110.1 80.9 106Q83.3 101.9 84.7 104.8Q86.1 107.7 88.4 103.5Q90.7 99.3 92.2 102.2Q93.7 105.1 96.6 102.4Q99.5 99.7 100 50Q99.5 0.3 96.6 50Z" fill="currentColor" opacity=".9"/>
+      <text x="50" y="63" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="38" fill="var(--paper,#EFE4CF)">MC</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ═══════════════ PAGE GRAIN OVERLAY ═══════════════ -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ═══════════════ PRELOADER ═══════════════ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__mark">MC</span>
+    <span class="loader__txt">Maison Cécile — atelier de direction artistique</span>
+  </div>
+</div>
+
+<!-- ═══════════════ MASTHEAD ═══════════════ -->
+<header class="masthead" id="masthead">
+  <a class="masthead__brand" href="#accueil">
+    <svg class="masthead__flourish" aria-hidden="true" viewBox="0 0 32 32" width="18" height="18"><use href="#o-flower" width="32" height="32"/></svg>
+    <span class="masthead__name">Maison&nbsp;Cécile</span>
+  </a>
+  <nav class="masthead__nav" aria-label="Navigation principale">
+    <a href="#apropos">À propos</a>
+    <a href="#projets">Projets</a>
+    <a href="#services">Services</a>
+    <a href="#journal">Journal</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="masthead__toggle" id="menuToggle" aria-expanded="false" aria-controls="menuPanel">
+    <span class="masthead__toggle-label">Sommaire</span>
+    <span class="masthead__toggle-lines" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+
+<!-- ═══════════════ MOBILE INDEX PANEL ═══════════════ -->
+<div class="menu" id="menuPanel" hidden>
+  <div class="menu__lace" aria-hidden="true"></div>
+  <nav class="menu__list" aria-label="Sommaire">
+    <a href="#accueil"><span class="menu__num">01</span> Accueil</a>
+    <a href="#apropos"><span class="menu__num">02</span> À propos</a>
+    <a href="#projets"><span class="menu__num">03</span> Projets</a>
+    <a href="#services"><span class="menu__num">04</span> Services</a>
+    <a href="#journal"><span class="menu__num">05</span> Journal</a>
+    <a href="#contact"><span class="menu__num">06</span> Contact</a>
+  </nav>
+  <p class="menu__foot">Lyon · Arles — sur rendez-vous</p>
+</div>
+
+<!-- ═══════════════ SIDE EDGES ═══════════════ -->
+<div class="edge edge--left" aria-hidden="true"><span>MAISON CÉCILE — DIRECTION ARTISTIQUE — LYON</span></div>
+<div class="edge edge--right" aria-hidden="true"><span>N° 01 — DEPUIS MMXVI</span></div>
+
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+
+<main id="page">
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section class="hero" id="accueil">
+    <div class="hero__lace" aria-hidden="true"><img src="assets/img/lace-band.png" alt="" width="900" height="320"></div>
+    <div class="hero__frame">
+      <div class="wrap hero__grid">
+        <p class="kicker reveal">Direction artistique · Identité · Édition</p>
+
+        <h1 class="hero__title">
+          <span class="hero__l1 reveal" data-delay="1">Maison</span>
+          <span class="hero__l2 reveal" data-delay="2">Cécile</span>
+        </h1>
+
+        <p class="hero__script reveal" data-delay="3">atelier&nbsp;de&nbsp;direction&nbsp;artistique</p>
+
+        <figure class="hero__photo reveal" data-delay="3" data-parallax="0.07">
+          <span class="photo photo--tape">
+            <picture>
+              <source srcset="assets/img/photo-portrait.webp" type="image/webp">
+              <img src="assets/img/photo-portrait.jpg" alt="Portrait de Cécile Aubert dans la lumière d'une fenêtre" width="768" height="1376" loading="eager" decoding="async">
+            </picture>
+          </span>
+          <figcaption class="hero__cap">Cécile Aubert, Lyon, mars 2025</figcaption>
+        </figure>
+
+        <div class="hero__note reveal" data-delay="4">
+          <svg class="hero__arrow" aria-hidden="true" viewBox="0 0 60 44" width="46" height="34"><use href="#o-arrow" width="60" height="44"/></svg>
+          <p class="hand">commencez ici&nbsp;!</p>
+        </div>
+
+        <div class="hero__meta reveal" data-delay="5">
+          <div><span class="lbl">Atelier</span><span class="val">14 rue des Capucins, Lyon</span></div>
+          <div><span class="lbl">Établie</span><span class="val">2016 — 9 ans</span></div>
+          <div><span class="lbl">Papiers</span><span class="val">90 g, blanchi, grain fin</span></div>
+          <div><span class="lbl">Langues</span><span class="val">FR · EN · IT</span></div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scrollcue" href="#manifeste">
+      <span class="scrollcue__txt">Défiler</span>
+      <span class="scrollcue__line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ══════════════════ MANIFESTO ══════════════════ -->
+  <section class="manifesto" id="manifeste">
+    <div class="wrap">
+      <p class="manifesto__side mono reveal">Note 01 — le grain avant la perfection</p>
+      <p class="manifesto__text reveal" data-delay="1">
+        Je dessine des <em>univers</em> qui semblent avoir toujours existé&nbsp;: papier un peu
+        fané, encre brune, un ruban, une photographie mal collée. On me demande des logos ;
+        je rends des <span class="script">lieux</span> où l'on aimerait rester un peu.
+      </p>
+      <p class="manifesto__sig mono reveal" data-delay="2">— C. Aubert, carnet d'atelier, page ii</p>
+    </div>
+    <div class="orn-rule reveal" aria-hidden="true"><svg viewBox="0 0 240 24" width="240" height="24"><use href="#o-rule" width="240" height="24"/></svg></div>
+  </section>
+
+  <!-- ══════════════════ À PROPOS ══════════════════ -->
+  <section class="about" id="apropos">
+    <div class="wrap about__grid">
+      <figure class="about__photo reveal">
+        <span class="photo photo--frame">
+          <picture>
+            <source srcset="assets/img/photo-hands.webp" type="image/webp">
+            <img src="assets/img/photo-hands.jpg" alt="Mains tenant un fragment de dentelle ancienne" width="896" height="1200" loading="lazy" decoding="async">
+          </picture>
+        </span>
+        <figcaption class="about__cap">Dentelle de Lisbonne, vers 1910 — trouvée aux Puces de la Croix-Rousse</figcaption>
+      </figure>
+
+      <div class="about__body">
+        <p class="section-num mono reveal">02 — À propos</p>
+        <h2 class="about__title reveal" data-delay="1">Cécile<br><span class="script">Aubert</span></h2>
+        <p class="about__lede reveal" data-delay="2">
+          <span class="dropcap">J</span>'ai commencé par coudre des rideaux, puis par dessiner des
+          étiquettes de pot de confiture. Il n'y a pas une grande distance entre les deux :
+          on choisit un papier, on noue quelque chose, on fixe un bord.
+        </p>
+        <p class="about__body-text reveal" data-delay="3">
+          Fondatrice de Maison Cécile, atelier de direction artistique indépendant installé
+          entre Lyon et Arles. Je travaille avec des biscuiteries, des libraires, des
+          maisons de vin, des parfumeurs d'un coup d'ongle et quelques merceries
+          de famille. Chaque projet commence par une promenade, un marché, un bout de tissu.
+        </p>
+        <p class="about__body-text reveal" data-delay="4">
+          J'aime les univers riches en textures, en narration et en illustrations au grain
+          sensible, et je fusionne ces éléments dans un style inspiré du vintage romantique,
+          du cottagecore et du minimalisme doux.
+        </p>
+
+        <ul class="about__likes reveal" data-delay="5">
+          <li><svg aria-hidden="true" viewBox="0 0 32 32" width="15" height="15"><use href="#o-flower" width="32" height="32"/></svg> Les papiers qui ont déjà été portés</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32" width="15" height="15"><use href="#o-flower" width="32" height="32"/></svg> Les émaux de Provence et l'encre brune</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32" width="15" height="15"><use href="#o-flower" width="32" height="32"/></svg> Les tirages argentiques un peu ternes</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32" width="15" height="15"><use href="#o-flower" width="32" height="32"/></svg> Les compositions à trois éléments, pas plus</li>
+        </ul>
+
+        <p class="hand hand--big about__quote reveal" data-delay="6">
+          «&nbsp;Une belle identité, ce n'est pas une image. C'est un papier qu'on garde.&nbsp;»
+        </p>
+      </div>
+
+      <div class="about__stamp reveal" data-delay="2" aria-hidden="true">
+        <svg class="about__seal" viewBox="0 0 100 100" width="120" height="120"><use href="#o-seal" width="100" height="100"/></svg>
+        <span class="about__stamp-txt mono">ATELIER<br>LYON</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PROJETS ══════════════════ -->
+  <section class="works" id="projets">
+    <div class="wrap">
+      <header class="works__head">
+        <p class="section-num mono reveal">03 — Projets sélectionnés</p>
+        <h2 class="works__title reveal" data-delay="1">Six petites<br><span class="script">choses</span><svg class="works__arrow" aria-hidden="true" viewBox="0 0 60 44" width="60" height="44"><use href="#o-arrow" width="60" height="44"/></svg></h2>
+        <p class="works__intro reveal" data-delay="2">
+          Une poignée de projets récents. Cliquez sur un titre pour ouvrir la fiche —
+          comme on déplie une page d'un carnet.
+        </p>
+      </header>
+    </div>
+
+    <div class="works__list">
+
+      <!-- 01 -->
+      <article class="project project--a reveal" id="p01">
+        <div class="wrap project__grid">
+          <figure class="project__media" data-parallax="0.05">
+            <span class="photo photo--flat">
+              <picture>
+                <source srcset="assets/img/photo-bakery.webp" type="image/webp">
+                <img src="assets/img/photo-bakery.jpg" alt="Comptoir de boulangerie, sachets de papier kraft et miches au levain" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+            <span class="photo photo--inset">
+              <picture>
+                <source srcset="assets/img/photo-ribbons.webp" type="image/webp">
+                <img src="assets/img/photo-ribbons.jpg" alt="Rubans de satin, fil de coton et dentelle sur papier ancien" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+          </figure>
+          <div class="project__text">
+            <p class="project__num mono">N° 01</p>
+            <h3 class="project__name">La Maison Sourire</h3>
+            <p class="project__cat mono">Identité · Packaging · Signalétique</p>
+            <p class="project__desc">
+              Un logo dessiné à la main, cent vingt sachets de papier kraft et une devanture
+              peinte au pochoir par une céramiste du quartier. La chaleur d'une boulangerie à six heures se traduit par un signe lent, rond, un peu souriant.
+            </p>
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="p01-panel">
+              <span class="project__toggle-txt">Ouvrir la fiche</span>
+              <span class="project__plus" aria-hidden="true"></span>
+            </button>
+            <div class="project__panel" id="p01-panel">
+              <div class="project__panel-inner">
+                <dl class="facts">
+                  <div><dt>Client</dt><dd>Boulangerie Sourire, Lyon 1er</dd></div>
+                  <div><dt>Année</dt><dd>2024</dd></div>
+                  <div><dt>Livrables</dt><dd>38 pièces · 120 sachets · 1 devanture</dd></div>
+                  <div><dt>Durée</dt><dd>11 semaines</dd></div>
+                  <div><dt>Papier</dt><dd>Kraft 120 g · coton · encres sans offset</dd></div>
+                </dl>
+                <p class="hand">les premiers clients pousseront la porte ✿</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="project project--b reveal" id="p02">
+        <div class="wrap project__grid">
+          <figure class="project__media" data-parallax="0.05">
+            <span class="photo photo--flat">
+              <picture>
+                <source srcset="assets/img/photo-book.webp" type="image/webp">
+                <img src="assets/img/photo-book.jpg" alt="Livre ouvert sur une table de bois, une fleur pressée entre les pages" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+            <span class="photo photo--inset">
+              <picture>
+                <source srcset="assets/img/photo-letter.webp" type="image/webp">
+                <img src="assets/img/photo-letter.jpg" alt="Lettre manuscrite et sceau de cire rouge" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+          </figure>
+          <div class="project__text">
+            <p class="project__num mono">N° 02</p>
+            <h3 class="project__name">Herbier Nocturne</h3>
+            <p class="project__cat mono">Direction artistique · Édition</p>
+            <p class="project__desc">
+              Seize chapitres illustrés de gouaches et de spécimens botaniques cueillis
+              dans le Vercors. Une reliure cousue fil de lin, un papier bible de 90 g,
+              et une couverture qui s'use comme on l'désire.
+            </p>
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="p02-panel">
+              <span class="project__toggle-txt">Ouvrir la fiche</span>
+              <span class="project__plus" aria-hidden="true"></span>
+            </button>
+            <div class="project__panel" id="p02-panel">
+              <div class="project__panel-inner">
+                <dl class="facts">
+                  <div><dt>Client</dt><dd>Éditions Verdier, Paris</dd></div>
+                  <div><dt>Année</dt><dd>2023</dd></div>
+                  <div><dt>Livrables</dt><dd>176 pages · 48 planches · 1 reliure</dd></div>
+                  <div><dt>Durée</dt><dd>6 mois</dd></div>
+                  <div><dt>Impression</dt><dd>Deux tons, offset mat</dd></div>
+                </dl>
+                <p class="hand">ne pas oublier de créer les deux pages de garde ✿</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="project project--a reveal" id="p03">
+        <div class="wrap project__grid">
+          <figure class="project__media" data-parallax="0.05">
+            <span class="photo photo--flat">
+              <picture>
+                <source srcset="assets/img/photo-ceramics.webp" type="image/webp">
+                <img src="assets/img/photo-ceramics.jpg" alt="Tasses de porcelaine ébréchées sur une nappe de lin" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+            <span class="photo photo--inset">
+              <picture>
+                <source srcset="assets/img/photo-window.webp" type="image/webp">
+                <img src="assets/img/photo-window.jpg" alt="Silhouette d'une femme devant une fenêtre à rideaux de dentelle" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+          </figure>
+          <div class="project__text">
+            <p class="project__num mono">N° 03</p>
+            <h3 class="project__name">Café Solène</h3>
+            <p class="project__cat mono">Identité · Packaging · Ménus</p>
+            <p class="project__desc">
+              Un camaïeu de six tons tirés sur les boiseries de la salle, des tasses de
+              porcelaine crème, des rideaux de velours et le vert tendre du tilleul.
+              Le menu change tous les mois ; le logo, jamais.
+            </p>
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="p03-panel">
+              <span class="project__toggle-txt">Ouvrir la fiche</span>
+              <span class="project__plus" aria-hidden="true"></span>
+            </button>
+            <div class="project__panel" id="p03-panel">
+              <div class="project__panel-inner">
+                <dl class="facts">
+                  <div><dt>Client</dt><dd>Café Solène, Bordeaux</dd></div>
+                  <div><dt>Année</dt><dd>2024</dd></div>
+                  <div><dt>Livrables</dt><dd>7 pièces · 24 menus · 1 ardoise peinte</dd></div>
+                  <div><dt>Durée</dt><dd>8 semaines</dd></div>
+                  <div><dt>Supports</dt><dd>Carton brut · sérigraphie 1 teinte</dd></div>
+                </dl>
+                <p class="hand">l'ardoise a été peinte à la main, évidemment ✿</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="project project--b reveal" id="p04">
+        <div class="wrap project__grid">
+          <figure class="project__media" data-parallax="0.05">
+            <span class="photo photo--flat">
+              <picture>
+                <source srcset="assets/img/photo-mirror.webp" type="image/webp">
+                <img src="assets/img/photo-mirror.jpg" alt="Portrait reflété dans un miroir ancien doré" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+            <span class="photo photo--inset">
+              <picture>
+                <source srcset="assets/img/photo-flowers.webp" type="image/webp">
+                <img src="assets/img/photo-flowers.jpg" alt="Planche botanique de fleurs séchées dans un cadre ancien" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+          </figure>
+          <div class="project__text">
+            <p class="project__num mono">N° 04</p>
+            <h3 class="project__name">Les Filles du Dimanche</h3>
+            <p class="project__cat mono">Campagne éditoriale · Photographie</p>
+            <p class="project__desc">
+              Quatre numéros de revue, une exposition à Arles et douze tirages argentiques.
+              Le brief demandait «&nbsp;quelque chose de plus doux qu'un été&nbsp;» — nous avons
+              imprimé en bichromie, sur un papier un peu jaune.
+            </p>
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="p04-panel">
+              <span class="project__toggle-txt">Ouvrir la fiche</span>
+              <span class="project__plus" aria-hidden="true"></span>
+            </button>
+            <div class="project__panel" id="p04-panel">
+              <div class="project__panel-inner">
+                <dl class="facts">
+                  <div><dt>Client</dt><dd>Revue Sillage, Arles</dd></div>
+                  <div><dt>Année</dt><dd>2022</dd></div>
+                  <div><dt>Livrables</dt><dd>4 numéros · 1 exposition · 12 tirages</dd></div>
+                  <div><dt>Durée</dt><dd>14 semaines</dd></div>
+                  <div><dt>Photographie</dt><dd>Argentique 6×6, surexposé</dd></div>
+                </dl>
+                <p class="hand">les tirages ont été faits à la main, un par un ✿</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="project project--a reveal" id="p05">
+        <div class="wrap project__grid">
+          <figure class="project__media" data-parallax="0.05">
+            <span class="photo photo--flat">
+              <picture>
+                <source srcset="assets/img/photo-press.webp" type="image/webp">
+                <img src="assets/img/photo-press.jpg" alt="Atelier d'imprimerie, casses typographiques en bois" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+            <span class="photo photo--inset">
+              <picture>
+                <source srcset="assets/img/photo-desk.webp" type="image/webp">
+                <img src="assets/img/photo-desk.jpg" alt="Papeterie de marque, ruban et sceau de cire" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+          </figure>
+          <div class="project__text">
+            <p class="project__num mono">N° 05</p>
+            <h3 class="project__name">Atelier Papier</h3>
+            <p class="project__cat mono">Papeterie · Design graphique</p>
+            <p class="project__desc">
+              Cartes, faire-part, rubans de soie et tampons en gomme pour un atelier de
+              reliure et de dorure. Tout est dessiné à la plume, gravé au même trait de 0,8 mm.
+            </p>
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="p05-panel">
+              <span class="project__toggle-txt">Ouvrir la fiche</span>
+              <span class="project__plus" aria-hidden="true"></span>
+            </button>
+            <div class="project__panel" id="p05-panel">
+              <div class="project__panel-inner">
+                <dl class="facts">
+                  <div><dt>Client</dt><dd>Atelier Papier, Lyon</dd></div>
+                  <div><dt>Année</dt><dd>2025</dd></div>
+                  <div><dt>Livrables</dt><dd>22 pièces · 9 tampons · 4 rouleaux de ruban</dd></div>
+                  <div><dt>Durée</dt><dd>5 semaines</dd></div>
+                  <div><dt>Techniques</dt><dd>Gaufrage · dorure à chaud · sérigraphie</dd></div>
+                </dl>
+                <p class="hand">rubans de surplus, trouvés au marché le dimanche ✿</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="project project--b reveal" id="p06">
+        <div class="wrap project__grid">
+          <figure class="project__media" data-parallax="0.05">
+            <span class="photo photo--flat">
+              <picture>
+                <source srcset="assets/img/photo-garden.webp" type="image/webp">
+                <img src="assets/img/photo-garden.jpg" alt="Escalier de pierre dans un jardin provençal, enseigne en fer forgé" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+            <span class="photo photo--inset">
+              <picture>
+                <source srcset="assets/img/photo-press2.webp" type="image/webp">
+                <img src="assets/img/photo-press2.jpg" alt="Composteur typographique en laiton sur un établi usé" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+            </span>
+          </figure>
+          <div class="project__text">
+            <p class="project__num mono">N° 06</p>
+            <h3 class="project__name">Le Jardin Clos</h3>
+            <p class="project__cat mono">Scénographie · Signalétique</p>
+            <p class="project__desc">
+              Signalétique peinte à la main dans un verger du Luberon : fer forgé, ardoise,
+              Esterel et megalithes. Douze panneaux, un plan d'eau et beaucoup de romarin.
+            </p>
+            <button class="project__toggle" type="button" aria-expanded="false" aria-controls="p06-panel">
+              <span class="project__toggle-txt">Ouvrir la fiche</span>
+              <span class="project__plus" aria-hidden="true"></span>
+            </button>
+            <div class="project__panel" id="p06-panel">
+              <div class="project__panel-inner">
+                <dl class="facts">
+                  <div><dt>Client</dt><dd>Domaine de Valréze, Provence</dd></div>
+                  <div><dt>Année</dt><dd>2023</dd></div>
+                  <div><dt>Livrables</dt><dd>12 panneaux · 8 cartes · 1 plan d'eau</dd></div>
+                  <div><dt>Durée</dt><dd>7 semaines</dd></div>
+                  <div><dt>Matériaux</dt><dd>Fer forgé · ardoise · Esterel</dd></div>
+                </dl>
+                <p class="hand">le romarin sent très fort en septembre ✿</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════ INTERLUDE ══════════════════ -->
+  <section class="interlude" aria-label="Moment photographique">
+    <figure class="interlude__fig">
+      <picture>
+        <source srcset="assets/img/photo-field.webp" type="image/webp">
+        <img src="assets/img/photo-field.jpg" alt="Champ d'orge au-delà d'une clôture en bois" width="1376" height="768" loading="lazy" decoding="async" data-parallax="0.16">
+      </picture>
+    </figure>
+    <div class="interlude__notes">
+      <p class="interlude__cap mono">Saint-Rémy, 06 h 41 — planche nº 12</p>
+      <p class="interlude__hand hand">on entend les cigales d'ici ✿</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ SERVICES ══════════════════ -->
+  <section class="services band--dark" id="services">
+    <div class="services__lace" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="services__head">
+        <p class="section-num mono reveal">04 — Services</p>
+        <h2 class="services__title reveal" data-delay="1">Ce que je <span class="script">fais</span></h2>
+        <p class="services__lede reveal" data-delay="2">
+          Un projet mérite bien plus qu'un beau visuel : il mérite une vision, une direction
+          et une stratégie qui lui donnent du sens.
+        </p>
+      </header>
+
+      <ol class="services__list">
+        <li class="service reveal">
+          <span class="service__num mono">01</span>
+          <h3 class="service__name">Identité visuelle</h3>
+          <p class="service__desc">Logo dessiné, système typographique, palette, chartes d'usage, papeterie.</p>
+          <span class="service__note mono">à partir de 2 400 €</span>
+        </li>
+        <li class="service reveal" data-delay="1">
+          <span class="service__num mono">02</span>
+          <h3 class="service__name">Direction artistique</h3>
+          <p class="service__desc">Concept, ton, image, direction de photographic et de production.</p>
+          <span class="service__note mono">sur devis</span>
+        </li>
+        <li class="service reveal" data-delay="2">
+          <span class="service__num mono">03</span>
+          <h3 class="service__name">Édition &amp; papeterie</h3>
+          <p class="service__desc">Livres, revues, catalogues, faire-part, reliure, dorure à chaud.</p>
+          <span class="service__note mono">à partir de 1 800 €</span>
+        </li>
+        <li class="service reveal" data-delay="3">
+          <span class="service__num mono">04</span>
+          <h3 class="service__name">Packaging</h3>
+          <p class="service__desc">Étiquettes, flacons, boîtes, sachets, matières, calage, série limitée.</p>
+          <span class="service__note mono">à partir de 1 200 €</span>
+        </li>
+        <li class="service reveal" data-delay="4">
+          <span class="service__num mono">05</span>
+          <h3 class="service__name">Scénographie &amp; signalétique</h3>
+          <p class="service__desc">Espaces, enseignes, plans, parcours, signalétique peinte à la main.</p>
+          <span class="service__note mono">sur devis</span>
+        </li>
+        <li class="service reveal" data-delay="5">
+          <span class="service__num mono">06</span>
+          <h3 class="service__name">Direction de photo</h3>
+          <p class="service__desc">Casting, stylisme, étalonnage, tirages argentiques, suivi de production.</p>
+          <span class="service__note mono">à la journée</span>
+        </li>
+      </ol>
+
+      <div class="services__foot reveal">
+        <svg class="services__sprig" aria-hidden="true" viewBox="0 0 64 32" width="120" height="60"><use href="#o-sprig" width="64" height="32"/></svg>
+        <p class="hand hand--big">On commence toujours par une promenade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ JOURNAL ══════════════════ -->
+  <section class="journal" id="journal">
+    <div class="journal__lace" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="journal__head">
+        <p class="section-num mono reveal">05 — Journal</p>
+        <h2 class="journal__title reveal" data-delay="1">Notes de <span class="script">l'atelier</span></h2>
+      </header>
+
+      <div class="journal__grid">
+        <figure class="polaroid reveal">
+          <span class="photo photo--polaroid">
+            <picture>
+                <source srcset="assets/img/photo-parlour.webp" type="image/webp">
+                <img src="assets/img/photo-parlour.jpg" alt="Un dimanche dans la maison de famille" width="1408" height="768" loading="lazy" decoding="async">
+                </picture>
+          </span>
+          <figcaption class="polaroid__cap">
+            <span class="polaroid__date mono">14 · 05</span>
+            <span class="hand">dimanche chez maman — on a compté les rideaux.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid polaroid--tilt reveal" data-delay="1">
+          <span class="photo photo--polaroid">
+            <picture>
+                <source srcset="assets/img/photo-hands.webp" type="image/webp">
+                <img src="assets/img/photo-hands.jpg" alt="Test d'impression sur un morceau de dentelle" width="896" height="1200" loading="lazy" decoding="async">
+                </picture>
+          </span>
+          <figcaption class="polaroid__cap">
+            <span class="polaroid__date mono">02 · 07</span>
+            <span class="hand">la dentelle de Lisbonne, achetée aux Puces de la Croix-Rousse.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid reveal" data-delay="2">
+          <span class="photo photo--polaroid">
+            <picture>
+                <source srcset="assets/img/photo-field.webp" type="image/webp">
+                <img src="assets/img/photo-field.jpg" alt="Un dimanche au verger" width="1376" height="768" loading="lazy" decoding="async">
+                </picture>
+          </span>
+          <figcaption class="polaroid__cap">
+            <span class="polaroid__date mono">21 · 09</span>
+            <span class="hand">un dimanche au verger — le romarin sent très fort.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="press reveal">
+        <p class="press__label mono">Ils en ont parlé</p>
+        <ul class="press__list">
+          <li><span class="press__out mono">Dame</span><span class="press__txt">« Le papier qui sent le bona fide »</span><span class="press__date mono">03 · 2025</span></li>
+          <li><span class="press__out mono">Cereal</span><span class="press__txt">Portfolio of the month</span><span class="press__date mono">11 · 2024</span></li>
+          <li><span class="press__out mono">Flaneur</span><span class="press__txt">Print Annual — mention</span><span class="press__date mono">06 · 2023</span></li>
+          <li><span class="press__out mono">Offset</span><span class="press__txt">Paper &amp; Process n° 8</span><span class="press__date mono">01 · 2023</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CONTACT ══════════════════ -->
+  <footer class="contact band--dark" id="contact">
+    <div class="contact__lace" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="section-num mono reveal">06 — Contact</p>
+      <h2 class="contact__title reveal" data-delay="1">Écrivons<span class="contact__dash">-</span><span class="script">nous</span></h2>
+      <a class="contact__mail reveal" data-delay="2" href="mailto:bonjour@maisoncecile.studio">bonjour@maisoncecile.studio</a>
+
+      <div class="contact__cols">
+        <div class="contact__col reveal" data-delay="3">
+          <p class="contact__label mono">Atelier</p>
+          <p>14 rue des Capucins<br>69001 Lyon, France</p>
+          <p class="contact__note hand">sur rendez-vous — mardi au jeudi</p>
+        </div>
+        <div class="contact__col reveal" data-delay="4">
+          <p class="contact__label mono">Ailleurs</p>
+          <ul class="contact__social">
+            <li><button type="button" class="linkish" data-copy="instagram.com/maisoncecile">Instagram</button></li>
+            <li><button type="button" class="linkish" data-copy="behance.net/maisoncecile">Behance</button></li>
+            <li><button type="button" class="linkish" data-copy="pinterest.com/maisoncecile">Pinterest</button></li>
+          </ul>
+          <p class="contact__note hand" id="copyNote" role="status" aria-live="polite"></p>
+        </div>
+        <div class="contact__col reveal" data-delay="5">
+          <p class="contact__label mono">Nous suivre</p>
+          <p>Lettre de l'atelier, six fois par an.<br>Une page, un papier, une image.</p>
+          <form class="contact__form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="email">Votre adresse e-mail</label>
+            <input id="email" name="email" type="email" placeholder="votre@adresse.fr" autocomplete="email" required>
+            <button type="submit">S'inscrire <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="contact__note hand" id="subscribeNote" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="colophon reveal">
+        <p class="mono">Maison Cécile — 14 rue des Capucins, Lyon — <span id="year">2026</span></p>
+        <p class="mono colophon__type">Composé en Bodoni Moda, EB Garamond, Pinyon Script, Caveat &amp; Courier Prime.</p>
+        <p class="mono colophon__type">Papier 90 g blanchi · encre brune · aucun cookie, aucun compteur.</p>
+        <svg class="colophon__flourish" aria-hidden="true" viewBox="0 0 32 32" width="26" height="26"><use href="#o-flower" width="32" height="32"/></svg>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<div class="cursor" id="cursor" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><use href="#o-flower" width="32" height="32"/></svg></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
